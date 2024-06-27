@@ -24,9 +24,26 @@ Unary operators take one argument, with the operator written after them, like `2
 
 These are the increment, binary not, decrement operators, and produces -1. Note that integers in Primell can be arbitrarily large, so the "binary not" acts on the binary representation of the integer with no leading 0s.
 
-## Nullary operators
+## Nullary Operators
 
 Nullary operators take no arguments, they simply exist and it is best not to question it. There are two kinds of nullary operators in Primell. One is what other, less pure, programming languages would call a variable. The other solicits user input.
+
+## Order of operations
+
+While Primell mostly executes left-to-right, there are a few exceptions to that. Parentheses work as in normal mathematics, so taking the example from the Binary Operators section, we can produce the mathematically expected result of 17 with parentheses:
+
+    2 + (5 * 3)
+
+Additionally, the `$` symbol can be used as in Haskell to force the right side to be evaluated before the left, so the above is equivalently:
+
+    2 +$ 5 * 3
+
+The above example is not, however, recommended. The main use case is to avoid too many nested parentheses. This would occur if the right-side is much more complex than the left, especially in the case of assignments:
+
+    , =$ (2 3 5) + (5 7 11) * 2
+
+Note that the comma is a nullary operator, functioning as a variable in this instance.
+
 
 # Configuration
 
