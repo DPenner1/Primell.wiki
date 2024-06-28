@@ -1,1 +1,102 @@
-Welcome to the Primell wiki!
+# Primell
+
+Primell is a Lisp-inspired toy programming language whose main gimmick is restricted source: only symbols and prime numbers are allowed (which means this is a programming language that won't let you write 0 or 1).
+
+There only exists two fundamental data types: Numbers and Lists, with all operations universally working on both. In fact, a one number "list" isn't considered a real list at all by Primell, so there's arguably, it's a single merged number-list object, something like the wave-particle duality in physics.
+
+# Operators
+
+Numbers and lists wouldn't mean much at all without being able to perform operations on them. Operators are classed by how many arguments they take, along with whether they are a primarily numeric or list operator. List operators easily act on numbers as a one-item list, however, in some cases a numeric operator working on lists can be trickier.
+
+Also, take note that Primell is strongly a left-to-right programming language with little operator precedence.
+
+## Concatenation
+
+While Primell mostly executes left-to-right, there are a few exceptions to that. The first is concatenation. Concatenation is the "default" operator and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
+
+    2 3 5 7
+
+Another example:
+
+    (2 3)(5 7)
+
+It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`.
+
+## Binary Operators
+
+Binary operators take two arguments, with the operator written in between them, like `2 + 5`. They can be chained easily:
+
+    2 + 5 * 3
+    = 21
+
+Especially with binary operators, don't forget that Primell executes left-to-right, so it evaluates as `2+5*3` = `7*3` = `21`.
+
+With two lists, Primell applies a binary numeric operator across like indexes:
+
+    (2 3 5) + (2 3 5 7)
+    = 4 6 10 7
+
+With a list and a number, Primell applies a foreach-style approach
+
+    2 + (2 3 5 7)
+    = 4 5 7 9
+
+The indexing operator `@` is a special case. In most programming languages, it is effectively a binary operator, taking a list and a numeric argument and returning a number. Primell requires all operators to operate on list so extends this functionality. It is best to start with an example:
+
+    (11 13 17 19 23)@(3 2)
+    = 19 17
+
+As can be seen, the index operator simultaneously requests two indexes as specified by the right-hand side. This can especially get out of hand with nested lists:
+
+    (11 13 (17 19) 23)@((3 2)(2 3))
+    = (23 (17 19)) ((17 19) 23)
+
+## Unary Operators
+
+Unary operators take one argument, with the operator written after them, like `2++`. They can also be chained easily, though this can be abused:
+
+    2 ++ `~ --
+
+These are the increment, binary not, decrement operators, and produces -1. Note that integers in Primell can be arbitrarily large, so the "binary not" acts on the binary representation of the integer with no leading 0s. _(TODO: note this example needs re-work... increment and decrement target nearest prime, and binary not is not yet implemented)_
+
+With unary numeric operators, a foreach-style approach is once again adopted.
+
+## Nullary Operators
+
+Nullary operators take no arguments, they simply exist and it is best not to question it. There are two kinds of nullary operators in Primell. One is what other, less pure, programming languages would call a variable. The other solicits user input.
+
+## Parentheses and `$`
+
+Parentheses work as in normal mathematics, increasing the operation order priority of its contents. So taking the example from the Binary Operators section, we can produce the mathematically expected result of 17 with parentheses:
+
+    2 + (5 * 3)
+
+Additionally, the `$` symbol can be used as in Haskell to force the right side to be evaluated before the left, so the above is equivalently:
+
+    2 +$ 5 * 3
+
+The above example is not, however, recommended. The main use case of `$` is to avoid too many nested parentheses. This would occur if the right-side is much more complex than the left, especially in the case of assignments:
+
+    , =$ (2 3 5) + (5 7 11) * 2
+
+Note that the comma is a nullary operator, functioning as a variable in this instance.
+
+
+# Configuration
+
+The interpreter allows setting some configuration options on source code interpretation:
+
+- The primes-only source restriction can be disabled, but that would be sad.
+- Numbers can be inputted in any base up to 64
+- Various boolean definitions can be set
+
+# Style Guide
+
+In Primell, spaces are generally only necessary between integers. However, this is mainly an artifact of the language design: The space key on the main designer's keyboard was damaged in a tragic coffee spill. 
+
+For readability, spaces are thus generally recommended between all operators and numbers with the following exceptions:
+
+ 1. When calculating constant values. For example,`2*2*5*5` to get the number 100, or `2..11` to get a list of primes between 2 and 11.
+ 2. Between the index operator `@` and its operands (though there should still be one following complex `@$`)
+ 3. Consecutive unary operators are written without spaces in between.
+ 4. Unary operations performed directly on the `,`, `;` or `#` variables.
