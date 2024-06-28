@@ -6,6 +6,8 @@ There only exists two fundamental data types: Numbers and Lists, with all operat
 
 # Operators
 
+_This section describes how operators work in general, see the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators) page for each individual operator's function._ 
+
 Numbers and lists wouldn't mean much at all without being able to perform operations on them. Operators are classed by how many arguments they take, along with whether they are a primarily numeric or list operator. List operators easily act on numbers as a one-item list, however, in some cases a numeric operator working on lists can be trickier.
 
 Also, take note that Primell is strongly a left-to-right programming language with little operator precedence.
