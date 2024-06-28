@@ -34,15 +34,36 @@ _Note: I haven't reviewed the code in a while, I cannot remember which ones are 
 
  - `+`: Add
  - `-`: Subtract
-
-(work in progress)
+ - `*`: Multiply
+ - `/`: Divide
+ - `%`: Modulo
+ - `**`: Exponentiation
+ - `//`: Logarithm (not yet implemented)
+ - `<`: Less than, returns the smaller number (since boolean is not a base datatype in Primell)
+ - `>`: Larger than, returns the larger number (since boolean is not a base datatype in Primell)
+ - `..`: Range, generate all primes between left-hand and right-hand numeric operands (inclusive and exclusive bounds, respectively)
+ - `…`: Inclusive range, generate all primes between left-hand and right-hand numeric operands (inclusive bounds)
+ - `` `& ``: Binary And
+ - `` `| ``: Binary Or
+ - `` `^ ``: Binary Xor
 
 ## List Binary Operators
 
- - `?`: Conditional, if the left-item is truth, execute head of the right item, else execute tail of the right item
- - `?~`: Negative Conditional, if the left-item is false, execute head of the right item, else execute tail of the right item
+ - `?`: Conditional, if the left-item is truth, return of the head of the right item, else return tail of the right item
+ - `?~`: Negative Conditional, if the left-item is false, return head of the right item, else return tail of the right item
+ - `?/`, `?~/`, `?\`, `?~\`: Conditional branching, see "Branches of Truth" article for details (TODO)
+ - `\`: List difference (like set difference, but duplicates matter)
+ - `&`: List intersection (like set intersection, but duplicates matter)
+ - `@#`: Index of, returns the numeric index of the right hand object in the left-hand list (empty list if not found)
 
-(work in progress)
+## List-Numeric Binary Operators
+
+ - `<<`: Left shift, Shift the list left by the amount specified by the numeric operand
+ - `>>`: Right shift, Shift the list right by the amount specified by the numeric operand 
+ - `<<<`: Left rotate, Rotate the list left by the amount specified by the numeric operand
+ - `>>>`: Right rotate, Rotate the list right by the amount specified by the numeric operand 
+ - `@`: Index
+ - `@>`: Index from end (not yet implemented)
 
 # Notes
 
