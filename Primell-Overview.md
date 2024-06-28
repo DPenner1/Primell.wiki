@@ -12,7 +12,7 @@ Also, take note that Primell is strongly a left-to-right programming language wi
 
 ## Concatenation
 
-While Primell mostly executes left-to-right, there are a few exceptions to that. The first is concatenation. Concatenation is the "default" operation and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
+While Primell mostly executes left-to-right, there are a few exceptions to that. The first is concatenation. Concatenation is the "default" operator and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
 
     2 3 5 7
 
@@ -67,7 +67,7 @@ Nullary operators take no arguments, they simply exist and it is best not to que
 
 ## Parentheses and `$`
 
-Parentheses work as in normal mathematics, increase the operation order priority of its contents. So taking the example from the Binary Operators section, we can produce the mathematically expected result of 17 with parentheses:
+Parentheses work as in normal mathematics, increasing the operation order priority of its contents. So taking the example from the Binary Operators section, we can produce the mathematically expected result of 17 with parentheses:
 
     2 + (5 * 3)
 
@@ -75,7 +75,7 @@ Additionally, the `$` symbol can be used as in Haskell to force the right side t
 
     2 +$ 5 * 3
 
-The above example is not, however, recommended. The main use case is to avoid too many nested parentheses. This would occur if the right-side is much more complex than the left, especially in the case of assignments:
+The above example is not, however, recommended. The main use case of `$` is to avoid too many nested parentheses. This would occur if the right-side is much more complex than the left, especially in the case of assignments:
 
     , =$ (2 3 5) + (5 7 11) * 2
 
