@@ -35,7 +35,7 @@ Another example:
 
     (2 3)(5 7)
 
-It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`.
+It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`. Note that the top-level list never has its parentheses displayed: this would violate the number-list duality, as in the case of `(3)`.
 
 ## Binary Operators
 
