@@ -119,6 +119,15 @@ Numeric binary operators can have the cut modifier `` ` `` applied. When applied
     (2 3 5) +` (2 3 5 7)
     = 4 6 10
 
+## Assignment
+
+Assignment is a bit special in that it is both a binary operator and in a sense, an operator modifier. Assignment can modify binary operators in the way you would expect from other programming languages. For example, the following two lines are equivalent:
+
+    , = (, - 2)
+    , -= 2
+
+Additionally, as you have run these examples you may have noted Primell generally outputs the result of each line. This output is by default suppressed when the last operation performed is an assignment, under the assumption that assignment is usually set-up for later calculation and not in itself useful to output.
+
 # Configuration
 
 The interpreter allows setting some configuration options on source code interpretation:
