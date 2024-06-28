@@ -43,7 +43,7 @@ With a list and a number, Primell applies a foreach-style approach
     2 + (2 3 5 7)
     = 4 5 7 9
 
-The indexing operator `@` is a special case. In most programming languages, it is effectively a binary operator, taking a list and a numeric argument and returning a number. Primell requires all operators to operate on list so extends this functionality. It is best to start with an example:
+List-numeric binary operators are a bit of a special case. Take for example, the indexing operator `@`. In most programming languages, it is effectively a binary operator, taking a list and a numeric argument and returning a number. Primell requires all operators to operate on lists so extends this functionality. It is best to start with an example:
 
     (11 13 17 19 23)@(3 2)
     = 19 17
