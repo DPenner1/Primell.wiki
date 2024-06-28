@@ -2,7 +2,7 @@
 
 Primell is a Lisp-inspired toy programming language whose main gimmick is restricted source: only symbols and prime numbers are allowed (which means this is a programming language that won't let you write 0 or 1).
 
-There only exists two fundamental data types: Numbers and Lists, with all operations universally working on both. In fact, a one number "list" isn't considered a real list at all by Primell, so there's arguably, it's a single merged number-list datatype, something like the wave-particle duality in physics.
+There only exists two fundamental data types: Numbers and Lists, with all operations universally working on both. In fact, a one number "list" isn't considered a real list at all by Primell, so there's arguably, it's a single merged number-list object, something like the wave-particle duality in physics.
 
 # Operators
 
@@ -22,7 +22,7 @@ Unary operators take one argument, with the operator written after them, like `2
 
     2 ++ `~ --
 
-These are the increment, binary not, decrement operators, and produces -1. Note that integers in Primell can be arbitrarily large, so the "binary not" acts on the binary representation of the integer with no leading 0s.
+These are the increment, binary not, decrement operators, and produces -1. Note that integers in Primell can be arbitrarily large, so the "binary not" acts on the binary representation of the integer with no leading 0s. _(TODO: note this example needs re-work... increment and decrement target nearest prime, and binary not is not yet implemented)_
 
 ## Nullary Operators
 
@@ -30,7 +30,17 @@ Nullary operators take no arguments, they simply exist and it is best not to que
 
 ## Order of operations
 
-While Primell mostly executes left-to-right, there are a few exceptions to that. Parentheses work as in normal mathematics, so taking the example from the Binary Operators section, we can produce the mathematically expected result of 17 with parentheses:
+While Primell mostly executes left-to-right, there are a few exceptions to that. The first is concatenation. Concatenation the "default" operation and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
+
+   2 3 5 7
+
+Another example:
+
+   (2 3)(5 7)
+
+It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`.
+
+Parentheses work as in normal mathematics, increase the operation order priority of its contents. So taking the example from the Binary Operators section, we can produce the mathematically expected result of 17 with parentheses:
 
     2 + (5 * 3)
 
