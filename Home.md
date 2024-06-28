@@ -96,6 +96,28 @@ The above example is not, however, recommended. The main use case of `$` is to a
 
 Note that the comma is a nullary operator, functioning as a variable in this instance.
 
+## Foreach blocks
+
+(TODO: There's square bracket syntax for doing foreach loops, but I realized as I was writing this, I might be able to simplify the Primell grammar and replace it with an operator modifier)
+
+## Operator Modifiers
+
+Some operators types can be modified systematically. 
+
+List unary operators can have the recursive modifier `^` applied. This applies the operator recursively down all sub-lists. For example a regular list reverse:
+
+    ((2 3 5)(7 11 13)) _~
+    = (7 11 13)(2 3 5)
+
+But with recursive reverse:
+
+    ((2 3 5)(7 11 13)) _~^
+    = (13 11 7)(5 3 2)
+
+Numeric binary operators can have the cut modifier `` ` `` applied. When applied to lists, the cut modifier results in the longer list simply being truncated. Modifying the example from the Binary Operators section:
+
+    (2 3 5) +` (2 3 5 7)
+    = 4 6 10
 
 # Configuration
 
