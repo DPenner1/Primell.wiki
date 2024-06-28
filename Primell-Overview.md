@@ -6,7 +6,9 @@ There only exists two fundamental data types: Numbers and Lists, with all operat
 
 # Operators
 
-Numbers and lists wouldn't mean much at all without being able to perform operations on them. Operators are mainly classed by how many arguments they take, 0, 1, or 2. Additionally, Primell is strongly a left-to-right programming language with little operator precedence.
+Numbers and lists wouldn't mean much at all without being able to perform operations on them. Operators are classed by how many arguments they take, along with whether they are a primarily numeric or list operator. List operators easily act on numbers as a one-item list, however, in some cases a numeric operator working on lists can be trickier.
+
+Also, take note that Primell is strongly a left-to-right programming language with little operator precedence.
 
 ## Binary Operators
 
@@ -15,6 +17,10 @@ Binary operators take two arguments, with the operator written in between them, 
     2 + 5 * 3
 
 Especially with binary operators, don't forget that Primell executes left-to-right, so it evaluates as `2+5*3` = `7*3` = `21`.
+
+With two lists, Primell applies a binary numeric operator across like indexes: `(2 3 5) + (2 3 5 7)` = `(4 6 10 7)`.
+
+With a list and a number, Primell applies a foreach-style approach: `2 + (2 3 5 7)` = `(4 5 7 9)`.
 
 ## Unary Operators
 
@@ -32,11 +38,11 @@ Nullary operators take no arguments, they simply exist and it is best not to que
 
 While Primell mostly executes left-to-right, there are a few exceptions to that. The first is concatenation. Concatenation the "default" operation and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
 
-   2 3 5 7
+    2 3 5 7
 
 Another example:
 
-   (2 3)(5 7)
+    (2 3)(5 7)
 
 It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`.
 
