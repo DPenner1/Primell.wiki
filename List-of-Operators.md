@@ -12,7 +12,7 @@ _Note: I haven't reviewed the code in a while, I cannot remember which ones are 
 
 ## Numeric Unary Operators
 
- - `Γ`: Factorial
+ - `Γ`: Gamma function
  - `++`: Next, produces the next prime.
  - `--`: Previous, produces the previous prime. `2--` produces NaN.
  - `+-`: Round to nearest prime
@@ -67,5 +67,6 @@ _Note: I haven't reviewed the code in a while, I cannot remember which ones are 
 
 # Notes
 
- - Primell numbers are abstract and not considered to be necessarily binary representations. Unary operators on binary numbers do not consider any leading zeroes on integers, and binary operators on binary numbers fill in only the minimum required leading zeroes to match binary lengths of the operands. Its unclear how rationals would undergo binary operations, it probably crashes.
+ - Some of these operators are really niche, as I'm porting this to F#, the binary ones and the list shift/rotate ones are unlikely to be included at first
  - I think conditional operators currently actually execute both branches, discarding the incorrect branch's results, but meaning variable assignments get mucked up.
+ - Some of these operators would frequently produce irrational numbers. I might put in an interpreter setting for precision.
