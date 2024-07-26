@@ -1,6 +1,6 @@
 # Primell
 
-Primell is a Lisp-inspired toy programming language whose main gimmick is restricted source: only symbols and prime numbers are allowed (which means this is a programming language that won't let you write 0 or 1).
+Primell is a Lisp-inspired, APL-misinformed toy programming language whose main gimmick is restricted source: only symbols and prime numbers are allowed (which means this is a programming language that won't let you write 0 or 1).
 
 # Data Types
 
@@ -13,7 +13,7 @@ Primell's lists are not really lists but they are more like dynamic arrays. Here
 - 0-indexed
 - Can be infinite
 - Attempting to access an index not yet set implicitly fills the list up to that point with empty lists
-- A 1-element list is not distinguishable from its contained element
+- A 1-element list is automatically unboxed. Afterall, it's not really a list if there's only one item in it!
 
 A corollary of that last point is that a number can be treated as a one-element list in every context. It also means that there's an argument to be made that Primell really has one data type, exhibiting some sort of number-list duality like the wave-particle duality in physics... wait, this is meant to be a toy programming language, not deep philosophy, so on with it!
 
