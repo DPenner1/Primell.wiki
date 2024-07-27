@@ -2,7 +2,11 @@
 
 _Using Listell code, the intended unrestricted source version of Primell._
 
-  - Concatenation: Interesting design choice of what should happen if you have `x = (1 2 3)` and then write `(x 4 5 6)`, should it result in `(1 2 3 4 5 6)` or `((1 2 3) 4 5 6)`? The original C# version did the former, but it now does the latter. This is because of an unintuitive result with Primell's immediate evaluation. Consider trying to initialize multiple new variables: `y z =$ 1 2`. This _looks_ like it should initialize `y` and `z` with `1` and `2`, but Primell actually immediate evaluates and initializes `y` and `z` to empty lists (because what _looks_ like variables are actually nullary operators which produce a result when called - assignment merely functions as a way to define the nullary operator). Then, they get concatenated, and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter, but I'll likely later include the ability to explicitly choose to do the former, maybe with the following syntax: `(x; 4 5 6)`
+## Concatenation
+
+Interesting design choice of what should happen if you have `x = (1 2 3)` and then write `(x 4 5 6)`, should it result in `(1 2 3 4 5 6)` or `((1 2 3) 4 5 6)`? The original C# version did the former, but it now does the latter. This is because of an unintuitive result with Primell's immediate evaluation. Consider trying to initialize multiple new variables: `y z =$ 1 2`. This _looks_ like it should initialize `y` and `z` with `1` and `2`, but Primell actually immediate evaluates and initializes `y` and `z` to empty lists (because what _looks_ like variables are actually nullary operators which produce a result when called - assignment merely functions as a way to define the nullary operator). 
+
+Under the former "append-all" strategy, they would get concatenated and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter, but I'll likely later include the ability to explicitly choose to do the former, maybe with the following syntax: `(x; 4 5 6)`
 
 # Future
 
