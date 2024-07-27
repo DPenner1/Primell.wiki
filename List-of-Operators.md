@@ -1,32 +1,31 @@
-_Note: I haven't reviewed the code in a while, I cannot remember which ones are implemented and which ones are buggy. I have ensured that all examples provided should fully work though, unless otherwise noted._
-
 # Nullary Operators
 
- - `,`: Variable, system-initialized to an empty list
- - `;`: Variable, system-initialized to an infinite list containing all empty lists
+ - `,` and `;`: Variables, system-initialized to an empty list
  - `#`: Variable, system-initialized to an infinite list containing all zeroes
  - `:_`: Solicits user to input a list (not yet implemented)
  - `:~`: Solicits user to input a string (notoriously difficult with prime source restriction - also the symbol will probably change to something more intuitive like `:"`)
+
+_All the nullary operators are intended to change in the near future. I want to reserve `;` and `#` symbols for future design ideas, and I want to remove the restriction on number of variables. On user input, I just have to implement that to begin with._
 
 # Unary Operators
 
 ## Numeric Unary Operators
 
- - `Γ`: Gamma function
+ - `Γ`: Gamma function (not yet implemented)
  - `++`: Next, produces the next prime.
  - `--`: Previous, produces the previous prime. `2--` produces NaN.
- - `+-`: Round to nearest prime
+ - `+-`: Round to nearest prime (not yet implemented)
  - `~`: Negate
- - `` `~ ``: Binary Not
+ - `` `~ ``: Bit-wise Not (not yet implemented)
 
 ## List Unary Operators
 
  - `_<`: Head, returns the first item of the list (index zero).
  - `_>`: Tail, returns the list with the first item truncated (indexes 1+)
- - `_*`: Distinct, returns the list with duplicate items removed (first instances retained)
+ - `_*`: Distinct, returns the list with duplicate items removed (first instances retained) (not yet implemented)
  - `_~`: Reverses the list
  - `__`: Flatten, returns the list, with each sub-list being "deconstructed" and added to the list in-place, eg. `((2 3) 5)__` = `(2 3 5)`
- - `_@`: Sort
+ - `_@`: Sort (not yet implemented)
 
 # Binary Operators
 
@@ -36,37 +35,33 @@ _Note: I haven't reviewed the code in a while, I cannot remember which ones are 
  - `-`: Subtract
  - `*`: Multiply
  - `/`: Divide
- - `%`: Modulo
- - `**`: Exponentiation
+ - `%`: Modulo (not yet implemented)
+ - `**`: Exponentiation (not yet implemented)
  - `//`: Logarithm (not yet implemented)
  - `<`: Less than, returns the smaller number (since boolean is not a base datatype in Primell)
- - `>`: Larger than, returns the larger number (since boolean is not a base datatype in Primell)
+ - `>`: Greater than, returns the larger number (since boolean is not a base datatype in Primell)
  - `..`: Range, generate all primes between left-hand and right-hand numeric operands (inclusive and exclusive bounds, respectively)
- - `…`: Inclusive range, generate all primes between left-hand and right-hand numeric operands (inclusive bounds)
- - `` `& ``: Binary And
- - `` `| ``: Binary Or
- - `` `^ ``: Binary Xor
+ - `…`: Inclusive range, generate all primes between left-hand and right-hand numeric operands (inclusive bounds) (not yet implemented)
+ - `` `& ``: Bit-wise And (not yet implemented)
+ - `` `| ``: Bit-wise Or (not yet implemented)
+ - `` `^ ``: Bit-wise Xor (not yet implemented)
 
 ## List Binary Operators
 
  - `?`: Conditional, if the left-item is truth, return of the head of the right item, else return tail of the right item
  - `?~`: Negative Conditional, if the left-item is false, return head of the right item, else return tail of the right item
  - `?/`, `?~/`, `?\`, `?~\`: Conditional branching, see "Branches of Truth" article for details (TODO)
- - `\`: List difference (like set difference, but duplicates matter)
- - `&`: List intersection (like set intersection, but duplicates matter)
- - `@#`: Index of, returns the numeric index of the right hand object in the left-hand list (empty list if not found)
+ - `\`: List difference (like set difference, but duplicates matter) (not yet implemented)
+ - `&`: List intersection (like set intersection, but duplicates matter) (not yet implemented)
+ - `@#`: Index of, returns the numeric index of the right hand object in the left-hand list (empty list if not found) (not yet implemented)
+
+_The Conditional operators will likely be specialized in the future, intuitively you would want them to not even execute the branch they don't return, but Primell's immediate evaluation currently does._
 
 ## List-Numeric Binary Operators
 
- - `<<`: Left shift, Shift the list left by the amount specified by the numeric operand
- - `>>`: Right shift, Shift the list right by the amount specified by the numeric operand 
- - `<<<`: Left rotate, Rotate the list left by the amount specified by the numeric operand
- - `>>>`: Right rotate, Rotate the list right by the amount specified by the numeric operand 
  - `@`: Index
- - `@>`: Index from end (not yet implemented)
 
 # Notes
 
- - Some of these operators are really niche, as I'm porting this to F#, the binary ones and the list shift/rotate ones are unlikely to be included at first
- - I think conditional operators currently actually execute both branches, discarding the incorrect branch's results, but meaning variable assignments get mucked up.
- - Some of these operators would frequently produce irrational numbers. I might put in an interpreter setting for precision.
+ - Some of these operators would frequently produce irrational numbers, eventually there will be an interpreter setting for precision.
+ - Bit-wise operators (not yet implemented) are interesting on rationals augmented with infinities. Conceptually in Primell, infinity means an arbitrary amount of 0s and 1s for the binary operators. This results in most bit-wise operations on infinity simply returning the infinity (with possible sign flip) but a bit-wise AND between an infinity and a finite value will generally produce NaN (except for zero, which produces zero). This is because the finite value is effectively zero-extended to the left (two's complement has negative values as one-extended, I have yet to decide if I'll simulate two's complement, or go for a sign-bit). Rationals might seem tricky in binary, but if the fractional value repeats, it does so cyclically so its actually possible to have a well-defined result.
