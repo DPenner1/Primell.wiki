@@ -20,7 +20,13 @@ Primell's type system is what the language designer would call "unified."
 
 Many modern programming languages have worked against the type errors of early programming languages by introducing type systems with strict rules, but which can be infinitely expanded on with new types. Primell takes the opposite approach, having eliminated type errors by having operators work regardless of datatype, having the boundaries between those datatypes be a bit blurry, and not allowing expansion beyond what Primell deems appropriate.
 
-Current examples of datatype blurriness are that booleans are merely simulated, and that a one-item list is automatically unboxed to its contents. Future examples will include strings (effectively just syntactic sugar) and first-class operators, where operators themselves are types within Primell.
+Current examples of datatype blurriness are:
+ 
+  - Booleans are merely simulated
+  - One-item list is automatically unboxed to its contents. 
+  - Lists are themselves a regular datatype and can thus be elements of other lists (nested lists)
+
+Future examples will include strings (effectively just syntactic sugar) and first-class operators, where operators themselves are types within Primell.
 
 ## Minimalism vs Intuitiveness
 
