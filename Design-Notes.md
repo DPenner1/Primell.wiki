@@ -38,7 +38,7 @@ Interesting design choice of what should happen if you have `x = (1 2 3)` and th
 
 Under minimalism, it should do the former, because you could easily specify `((x) 4 5 6)` if you wanted to achieve the latter result. However, this approach causes an unintuitive result combined with Primell's immediate evaluation. 
 
-Consider trying to initialize multiple new variables: `y z =$ 1 2`. This _looks_ like it should initialize `y` and `z` with `1` and `2`, but Primell actually immediate evaluates and initializes `y` and `z` to empty lists (because what _looks_ like variables are actually nullary operators which produce a result when called - assignment merely functions as a way to define the nullary operator). 
+Consider trying to initialize multiple new variables: `(y z) = (1 2)`. This _looks_ like it should initialize `y` and `z` with `1` and `2`, but Primell actually immediate evaluates and initializes `y` and `z` to empty lists (because what _looks_ like variables are actually nullary operators which produce a result when called - assignment merely functions as a way to define the nullary operator). 
 
 Under the former "append-all" strategy, they would get concatenated and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter, but I'll likely later include the ability to explicitly choose to do the former, maybe with the following syntax: `(x; 4 5 6)`
 
