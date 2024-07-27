@@ -12,7 +12,9 @@ Primell's lists are not really lists but they are more like dynamic arrays. Here
 
 - 0-indexed
 - Can be infinite
-- Attempting to access an index not yet set implicitly fills the list up to that point with empty lists
+- Attempting to access an index not yet set returns an empty list
+   - Setting an index beyond the length of the list implicitly fills the list up to that point with empty lists
+   - Attempting to set a negative index is simply an assignment into the void
 - A 1-element list is automatically unboxed. Afterall, it's not really a list if there's only one item in it!
 
 A corollary of that last point is that a number can be treated as a one-element list in every context. It also means that there's an argument to be made that Primell really has one data type, exhibiting some sort of number-list duality like the wave-particle duality in physics... wait, this is meant to be a toy programming language, not deep philosophy, so on with it!
