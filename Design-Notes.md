@@ -11,8 +11,15 @@ Goals:
 
   - Minimalism
   - Intuitiveness, for very particular people
+  - Being nonrestrictive, allowing the programmer to <s>make mistakes</s> achieve greatness
 
 # Miscellaneous design notes
+
+## Syntax
+
+Striving for minimalism, Primell has a relatively simple syntax. Most of Primell's power comes from its operators and their modifiers, so most symbols are used to define those. 
+
+Additionally, the syntax is designed such that spaces should generally not be necessary except for separating items in a list. This is so Primell can be well minified, for when it inevitably replaces JavaScript. Occasionally, a lack of spaces does result in different programs, but those cases are the programmer's fault. For example, the syntax for starting a comment is `~~`. That's the same as unary negation symbol twice, but why would you do that? 
 
 ## Type system
 
@@ -34,7 +41,7 @@ One of Primell's goals is minimalism. The fewer syntax and execution rules, the 
 
 Order of execution is one area where these two conflict a little. Primell maintains a relatively strict left-to-right order of execution. This flies in the face of standard math conventions, eg. `2 + 3 * 5` will result in 25 in Primell. Ultimately here, minimalism won out. Primell is just numbers, list and operators, and so is intended to have a lot of operators. If there was an order-of-operator hierarchy, that could get out of hand extremely quickly, and user-defined operators are planned for the future.
 
-One very specific case where the language designer hates the current unintuitive result of minimalism is the unary negation operator. To fit with the strict left-to-right order, all unary operators are placed after their operand. This works for increment/decrement operators (next prime/prev prime in Primell) `2++`, `5--`, but no one usually puts the negation afterwards. Worse yet, due to the strong distinction Primell draws between unary and binary operators, the syntax doesn't allow for the standard `-` sign to be used for both unary and binary purposes. So right now, negate is specified with a tilde like `2~`, but the designer is looking for better on this. 
+One very specific case where the language designer dislikes the unintuitive result of minimalism is the unary negation operator. To fit with the strict left-to-right order, all unary operators are placed after their operand. This works for increment/decrement operators (next prime/prev prime in Primell) `2++`, `5--`, but no one usually puts the negation afterwards. Worse yet, due to the strong distinction Primell draws between unary and binary operators, the syntax doesn't allow for the standard `-` sign to be used for both unary and binary purposes. So right now, negate is specified with a tilde like `2~`, but the designer is looking for better on this. 
 
 ## Concatenation
 
@@ -46,7 +53,7 @@ Under minimalism, it should do the former, because you could easily specify `((x
 
 Consider trying to initialize multiple new variables: `(y z) = (1 2)`. This _looks_ like it should initialize `y` and `z` with `1` and `2`, but Primell actually immediate evaluates and initializes `y` and `z` to empty lists (because what _looks_ like variables are actually nullary operators which produce a result when called - assignment merely functions as a way to define the nullary operator). 
 
-Under the former "append-all" strategy, they would get concatenated and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter, but I'll likely later include the ability to explicitly choose to do the former, maybe with the following syntax: `(x; 4 5 6)`
+Under the former "append-all" strategy, they would get concatenated and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter by default, but a syntax is available for the "append-all" strategy, prefixing with a ';': `(;x 4 5 6)`
 
 # Future
 
