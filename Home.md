@@ -58,12 +58,12 @@ With a list and a number, Primell applies a foreach-style approach
     2 + (2 3 5 7)
     = 4 5 7 9
 
-List-numeric binary operators are a bit of a special case. Take for example, the indexing operator `@`. In most programming languages, it is effectively a binary operator, taking a list and a numeric argument and returning a number. Primell requires all operators to operate on lists so extends this functionality. It is best to start with an example:
+For an example of Primell's power, take List-numeric binary operators like the indexing operator `@`. In most programming languages, it is effectively a binary operator, taking a list and a numeric argument and returning a number. Primell requires all operators to operate on lists so extends this functionality. It is best to start with an example:
 
     (11 13 17 19 23)@(3 2)
     = 19 17
 
-As can be seen, the index operator simultaneously requests two indexes as specified by the right-hand side. This can especially get out of hand with nested lists:
+As can be seen, the index operator simultaneously requests two indexes as specified by the right-hand side. This really is still applying a foreach-style approach to the numeric argument against the list argument. It ca especially get out of hand with nested lists though:
 
     (11 13 (17 19) 23)@((3 2)(2 3))
     = (23 (17 19)) ((17 19) 23)
@@ -100,9 +100,13 @@ Note that the comma is a nullary operator, functioning as a variable in this ins
 
 ## Foreach blocks
 
-(TODO: There's square bracket syntax for doing foreach loops, but I realized as I was writing this, I might be able to simplify the Primell grammar and replace it with an operator modifier)
+_Note: not yet tested in the new F# port, though I did try to copy the previous C# code_
+
+Section TODO
 
 ## Operator Modifiers
+
+_Note: not yet implemented in the new F# port_
 
 Some operators types can be modified systematically. 
 
