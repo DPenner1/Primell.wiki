@@ -1,11 +1,8 @@
 # Nullary Operators
 
- - `,` and `;`: Variables, system-initialized to an empty list
- - `#`: Variable, system-initialized to an infinite list containing all zeroes
- - `:_`: Solicits user to input a list (not yet implemented)
- - `:~`: Solicits user to input a string (notoriously difficult with prime source restriction - also the symbol will probably change to something more intuitive like `:"`)
-
-_All the nullary operators are intended to change in the near future. I want to reserve `;` and `#` symbols for future design ideas, and I want to remove the restriction on number of variables. On user input, I just have to implement that to begin with._
+ - `,`, `,,`, `,,,`, etc: Variables. In Primell, it is very easy to number keep track of your variables as they are simply a number of commas. For easy access to infinite lists, `,,,` is system-initialized to an infinite list of empties while `,,,,,` is system-initialized to an infinite list of zeroes.
+ - `:,`: Solicits user to input a csv (not implemented)
+ - `:"`: Solicits user to input a string (notoriously difficult with prime source restriction - also the symbol will probably change to something more intuitive like `:"`)  (not implemented)
 
 # Unary Operators
 
@@ -26,6 +23,7 @@ _All the nullary operators are intended to change in the near future. I want to 
  - `_~`: Reverses the list
  - `__`: Flatten, returns the list, with each sub-list being "deconstructed" and added to the list in-place, eg. `((2 3) 5)__` = `(2 3 5)`
  - `_@`: Sort (not yet implemented)
+ - `_:`: Solicits user input Primell code, passing in an operand (not implemented)
 
 # Binary Operators
 
