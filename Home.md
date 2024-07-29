@@ -93,7 +93,7 @@ With unary numeric operators, a foreach-style approach is once again adopted.
 
 Nullary operators take no arguments, they simply exist and it is best not to question it. There are two kinds of nullary operators in Primell. One is what other, less pure, programming languages would call a variable. The other solicits user input.
 
-## Parentheses and `$`
+# Parentheses and `$`
 
 Parentheses work as in normal mathematics, increasing the operation order priority of its contents. So taking the example from the Binary Operators section, we can produce the mathematically expected result of 17 with parentheses:
 
