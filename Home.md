@@ -143,10 +143,6 @@ Note that with binary operators, the right-hand operator can also be for-eached.
 
 Concatenation is the "default" operator and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
 
-    2 3 5 7
-
-Another example:
-
     (2 3)(5 7)
 
 It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`. Note that the top-level list never has its parentheses displayed: this would violate the number-list duality, as in the case of `(3)`.
@@ -169,16 +165,22 @@ _Note: section-in-progress, the last update significantly augmented assignment._
 Assignment is an advanced concept within Primell. While the rest of the language is simple, assignment is a complex operator and in many cases, completely unlike anything else in Primell:
 
   - Primell is otherwise a purely functional language with no mutability, and it is recommended that programmers familiarize themselves with the standard operators first.
-  - Unlike the rest of Primell, assignment operates right-to-left. This to allow for similar assignment mechanics from other languages to work (eg. `x = y = 3` in most programming languages will result in `y` being assigned `3`, then `x` being assigned that same value).
-  - Due to being right-to-left, it could not have the same precedence as the standard operators as that would cause ambiguities. It is therefore a step lower
-  - In addition to mutability, the mechanical results of an assignment operation are different from the standard operators.
+  - Unlike the rest of Primell, assignment operates right-to-left. This to allow for similar assignment mechanics from other languages to work (eg. `x = y = 3`, or similar, in most programming languages will result in `y` being assigned `3`, then `x` being assigned that same value).
+  - Due to being right-to-left, it could not have the same precedence as the standard operators as that would cause ambiguities. It is therefore a step lower.
+  - In addition to mutability, while the results of an assignment operation are intuitive on the surface, they are mechanically different from the standard operators.
+  - Not only can assignment be modified similar to the standard operators, but the standard operators can themselves serve as modifiers to assignment (along with their own modifiers).
 
-Assignment is a bit special in that it is both a binary operator and in a sense, an operator modifier. Assignment can modify binary operators in the way you would expect from other programming languages. For example, the following two lines are equivalent:
+That latter point will be demonstrated here, but a full breakdown of assignment is on the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators#assignment) page. For example, the following two lines are equivalent: 
 
-    , = (, - 2)
-    , =- 2
+    , = , + 2
+    , =+ 2
 
-Additionally, as you have run these examples you may have noted Primell generally outputs the result of each line. This output is by default suppressed when the last operation performed is an assignment, under the assumption that assignment is usually set-up for later calculation and not in itself useful to output.
+This is similar syntax as other languages, though do note that unlike the C-family of languages, Primell sensibly places the `=` sign before the other operator. Because in the equivalent line `, = , + 2`, `=` comes first. Then `+`. Primell extends this functionality to the unary operators, with the following lines being equivalent:
+
+    , = ,_~
+    , =_~
+
+Additionally, as you have run these examples, you may have noted Primell generally outputs the result of each line. This output is by default suppressed when the last operation performed is an assignment, under the assumption that assignment is usually set-up for later calculation and not in itself useful to output.
 
 # Configuration
 
