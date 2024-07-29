@@ -63,6 +63,10 @@ _The Conditional operators will likely be specialized in the future, intuitively
 
  - `::`: Cons: Prepend number to list
 
+# Assignment
+
+ _Section TODO_
+
 # Notes
 
  - Some of these operators would frequently produce irrational numbers, eventually there will be an interpreter setting for precision.
