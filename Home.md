@@ -23,11 +23,11 @@ A corollary of that last point is that a number can be treated as a one-element 
 
 Primell is has a strong default of treating all operators equally, with a left-to-right execution order. However, some compromises were made for syntactical elegance. From high to low, the order-of-execution is:
 
-  - Parentheses & For-each brackets
-  - Operator modifiers
-  - Standard operators
-  - Concatenation
-  - Assignment (future upcoming change, at present assignment is a standard operator)
+  1. Parentheses & For-each brackets
+  2. Operator modifiers
+  3. Standard operators
+  4. Concatenation
+  5. Assignment (future upcoming change, at present assignment is a standard operator)
 
 # Standard Operators
 
