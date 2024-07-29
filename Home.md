@@ -8,30 +8,31 @@ There only exists two fundamental data types: Numbers and Lists, with all operat
 
 Numbers in Primell are arbitrarily-sized rationals, with IEEE-754-like support for infinity, signed zero and NaN.
 
-Primell's lists are not really lists but they are more like dynamic arrays. Here are its properties:
+Lists in Primell are not really lists but they are more like dynamic arrays. Here are its properties:
 
 - 0-indexed
 - Can be infinite
+- Can be arbitrarily nested
 - Attempting to access an index not yet set returns an empty list
    - Setting an index beyond the length of the list implicitly fills the list up to that point with empty lists
    - Attempting to set a negative index is simply an assignment into the void
-- A 1-element list is automatically unboxed. Afterall, it's not really a list if there's only one item in it!
+- A 1-element list is automatically unboxed. After all, it's not really a list if there's only one item in it!
 
 A corollary of that last point is that a number can be treated as a one-element list in every context. It also means that there's an argument to be made that Primell really has one data type, exhibiting some sort of number-list duality like the wave-particle duality in physics... wait, this is meant to be a toy programming language, not deep philosophy, so on with it!
 
 # Order of Operations
 
-Primell is has a strong default of treating all operators equally, with a left-to-right execution order. However, some compromises were made for syntactical elegance. From high to low, the order-of-execution is:
+Primell has a strong default of treating all operators equally, with a left-to-right execution order. However, some compromises were made for syntactical elegance. From high to low, the order-of-execution is:
 
-  1. Parentheses & For-each brackets
+  1. Parentheses & for-each brackets
   2. Operator modifiers
   3. Standard operators
-  4. Concatenation
-  5. Assignment (future upcoming change, at present assignment is a standard operator)
+  4. Assignment (right-to-left, advanced users only)
+  5. Concatenation
 
 # Standard Operators
 
-_This section describes how standard operators work in general, see the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators) page for each individual operator's function._ 
+_This section describes how the standard operators work in general, see the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators) page for each individual operator's function._ 
 
 Numbers and lists wouldn't mean much at all without being able to perform operations on them. Operators are classed by how many arguments they take, along with whether they are a primarily numeric or list operator. List operators easily act on numbers as a one-item list, however, in some cases a numeric operator working on lists can be trickier.
 
@@ -108,26 +109,26 @@ The above example is not, however, recommended. The main use case of `$` is to a
 
 Note that the comma is a variable, executing as a nullary operator in this instance.
 
-## Foreach blocks
+# Foreach blocks
 
-_Note: not yet re-done in the F# port, I did try to copy the previous C# code_
-
-Primell can automatically apply operators to all items in a loop in a for-each block specified by `[]`. For example:
+Primell can automatically apply operators to all items in a loop in a for-each block specified by `[]`. For example, with the list reverse `_~` operator:
 
     [(2 3 5)(7 11)]_~
     = (5 3 2) (11 7)
 
-These also work on binary operators, for example indexing:
+_Note: Unary numeric operators default to for-each semantics on lists already and so should not produce different results._
 
-    [(2 3 5 7)(11 13 17) 19]@2
+For-each blocks also work with binary operators, though in this case the operator goes inside the brackets. For example, with the indexing `@` operator:
+
+    [(2 3 5 7)(11 13 17) 19 @]2
     = 5 17 ()
 
-With binary operators, the other operand could also be foreached. To distinguish between left-handed and right-handed foreach, the right-handed foreach includes the operator in the brackets. Using the cons operator `::` (prepend number to list) as an example:
+This because there is no syntactical ambiguity binary operators as there would be with unary operators, and doing so allows for-each assignments to be syntactically identical. Note that with binary operators, the right-hand operator can also be for-eached. Using the cons operator `::` (prepend number to list) as an example:
 
     2[::(3 5)(7 11)]
     = (2 3 5) (2 7 11)
 
-## Operator Modifiers
+# Operator Modifiers
 
 _Note: not yet implemented in the new F# port_
 
@@ -148,12 +149,14 @@ Numeric binary operators can have the cut modifier `` ` `` applied. When applied
     (2 3 5) +` (2 3 5 7)
     = 4 6 10
 
-## Assignment
+# Assignment
+
+_Note: Out-of-date, the last update significantly augmented assignment._
 
 Assignment is a bit special in that it is both a binary operator and in a sense, an operator modifier. Assignment can modify binary operators in the way you would expect from other programming languages. For example, the following two lines are equivalent:
 
     , = (, - 2)
-    , -= 2
+    , =- 2
 
 Additionally, as you have run these examples you may have noted Primell generally outputs the result of each line. This output is by default suppressed when the last operation performed is an assignment, under the assumption that assignment is usually set-up for later calculation and not in itself useful to output.
 
