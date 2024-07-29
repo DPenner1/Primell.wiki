@@ -57,7 +57,11 @@ _The Conditional operators will likely be specialized in the future, intuitively
 
 ## List-Numeric Binary Operators
 
- - `@`: Index
+ - `@`: Index: Whether you are a programmer who does not know indexing, or a non-programmer looking at Primell, I am impressed.
+
+## Numeric-List Binary Operators
+
+ - `::`: Cons: Prepend number to list
 
 # Notes
 
