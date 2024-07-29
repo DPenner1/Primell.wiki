@@ -19,9 +19,19 @@ Primell's lists are not really lists but they are more like dynamic arrays. Here
 
 A corollary of that last point is that a number can be treated as a one-element list in every context. It also means that there's an argument to be made that Primell really has one data type, exhibiting some sort of number-list duality like the wave-particle duality in physics... wait, this is meant to be a toy programming language, not deep philosophy, so on with it!
 
-# Operators
+# Order of Operations
 
-_This section describes how operators work in general, see the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators) page for each individual operator's function._ 
+Primell is has a strong default of treating all operators equally, with a left-to-right execution order. However, some compromises were made for syntactical elegance. From high to low, the order-of-execution is:
+
+  - Parentheses & For-each brackets
+  - Operator modifiers
+  - Standard operators
+  - Concatenation
+  - Assignment (future upcoming change, at present assignment is a standard operator)
+
+# Standard Operators
+
+_This section describes how standard operators work in general, see the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators) page for each individual operator's function._ 
 
 Numbers and lists wouldn't mean much at all without being able to perform operations on them. Operators are classed by how many arguments they take, along with whether they are a primarily numeric or list operator. List operators easily act on numbers as a one-item list, however, in some cases a numeric operator working on lists can be trickier.
 
@@ -96,13 +106,26 @@ The above example is not, however, recommended. The main use case of `$` is to a
 
     , =$ (2 3 5) + (5 7 11) * 2
 
-Note that the comma is a nullary operator, functioning as a variable in this instance.
+Note that the comma is a variable, executing as a nullary operator in this instance.
 
 ## Foreach blocks
 
-_Note: not yet tested in the new F# port, though I did try to copy the previous C# code_
+_Note: not yet re-done in the F# port, I did try to copy the previous C# code_
 
-Section TODO
+Primell can automatically apply operators to all items in a loop in a for-each block specified by `[]`. For example:
+
+    [(2 3 5)(7 11)]_~
+    = (5 3 2) (11 7)
+
+These also work on binary operators, for example indexing:
+
+    [(2 3 5 7)(11 13 17) 19]@2
+    = 5 17 ()
+
+With binary operators, the other operand could also be foreached. To distinguish between left-handed and right-handed foreach, the right-handed foreach includes the operator in the brackets. Using the cons operator `::` (prepend number to list) as an example:
+
+    2[::(3 5)(7 11)]
+    = (2 3 5) (2 7 11)
 
 ## Operator Modifiers
 
@@ -113,12 +136,12 @@ Some operators types can be modified systematically.
 List unary operators can have the recursive modifier `^` applied. This applies the operator recursively down all sub-lists. For example a regular list reverse:
 
     ((2 3 5)(7 11 13)) _~
-    = (7 11 13)(2 3 5)
+    = (7 11 13) (2 3 5)
 
 But with recursive reverse:
 
     ((2 3 5)(7 11 13)) _~^
-    = (13 11 7)(5 3 2)
+    = (13 11 7) (5 3 2)
 
 Numeric binary operators can have the cut modifier `` ` `` applied. When applied to lists, the cut modifier results in the longer list simply being truncated. Modifying the example from the Binary Operators section:
 
