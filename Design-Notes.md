@@ -23,7 +23,7 @@ Additionally, the syntax is designed such that spaces should generally not be ne
 
 ## Type system
 
-Primell's type system is what the language designer would call "unified."
+Primell's type system is what the language designer would call "monolithic."
 
 Many modern programming languages have worked against the type errors of early programming languages by introducing type systems with strict rules, but which can be infinitely expanded on with new types. Primell takes the opposite approach, having eliminated type errors by having operators work regardless of datatype, having the boundaries between those datatypes be a bit blurry, and not allowing expansion beyond what Primell deems appropriate.
 
