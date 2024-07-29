@@ -61,12 +61,11 @@ I spent most of my free time in July 2024 learning F# and porting the original C
 
 The initial batch of post-F#-port change will concentrate on
 
-  - Code clean-up
   - Adding more expected operators, especially if they existed in the C# version.
-  - One of the main points of switching to F# was easier handling of infinite lists, but I mostly ignored that as I was working on the port
-  - Updating the grammar file generally, as I held it static for comparison purposes with C#, but some parts were clunky to work with
-    - Making a separate Listell grammar file may come of this.
-  - Further testing/fixes on assignment/indexing functionality. Primell mostly sticks to functional programming except for assignments to variables (and indexes thereof). The way I set-up the data structures in F#, while nice for most other purposes, made assignment to subindexes very challenging.
+  - One of the main points of switching to F# was easier handling of infinite lists, but I mostly ignored those as I was working on the port
+  - Operator modifiers, which worked in the C# version, but haven't yet been implemented in F#
+  - Getting the "serious" version working. Making a separate Listell grammar file will likely come of this.
+  - Further testing/fixes on assignment/indexing functionality. Primell mostly sticks to functional programming except for assignments to variables (and indexes thereof). The way I set-up the data structures in F#, while nice for most other purposes, made assignment to sub-indexes very challenging.
 
 Once that initial batch has progressed well, the main goal I want to hit is first-class operators and user-defined operators. The solution I'm designing for effectively does both simultaneously. This will augment Primell's all-in-one type system. Source files themselves will be considered operators, and thus can be called from other files.
 
