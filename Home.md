@@ -30,6 +30,8 @@ Primell has a strong default of treating all operators equally, with a left-to-r
   4. Assignment (right-to-left, advanced users only)
   5. Concatenation
 
+There is additionally a `$` symbol for altering the order-of-execution, forcing the right-hand side to be fully evaluated first, in a manner similar to Haskell's `$`.
+
 # Standard Operators
 
 _This section describes how the standard operators work in general, see the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators) page for each individual operator's function._ 
@@ -37,18 +39,6 @@ _This section describes how the standard operators work in general, see the [Lis
 Numbers and lists wouldn't mean much at all without being able to perform operations on them. Operators are classed by how many arguments they take, along with whether they are a primarily numeric or list operator. List operators easily act on numbers as a one-item list, however, in some cases a numeric operator working on lists can be trickier.
 
 Also, take note that Primell is strongly a left-to-right programming language with little operator precedence.
-
-## Concatenation
-
-While Primell mostly executes left-to-right, there are a few exceptions to that. The first is concatenation. Concatenation is the "default" operator and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
-
-    2 3 5 7
-
-Another example:
-
-    (2 3)(5 7)
-
-It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`. Note that the top-level list never has its parentheses displayed: this would violate the number-list duality, as in the case of `(3)`.
 
 ## Binary Operators
 
@@ -74,7 +64,7 @@ For an example of Primell's power, take List-numeric binary operators like the i
     (11 13 17 19 23)@(3 2)
     = 19 17
 
-As can be seen, the index operator simultaneously requests two indexes as specified by the right-hand side. This really is still applying a foreach-style approach to the numeric argument against the list argument. It ca especially get out of hand with nested lists though:
+As can be seen, the index operator simultaneously requests two indexes as specified by the right-hand side. This really is still applying a foreach-style approach to the numeric argument against the list argument. It can especially get out of hand with nested lists though:
 
     (11 13 (17 19) 23)@((3 2)(2 3))
     = (23 (17 19)) ((17 19) 23)
@@ -92,6 +82,27 @@ With unary numeric operators, a foreach-style approach is once again adopted.
 ## Nullary Operators
 
 Nullary operators take no arguments, they simply exist and it is best not to question it. There are two kinds of nullary operators in Primell. One is what other, less pure, programming languages would call a variable. The other solicits user input.
+
+# Operator Modifiers
+
+_Note: not yet implemented in the new F# port_
+
+Standard operators can be modified systematically. 
+
+List unary operators can have the recursive modifier `^` applied. This applies the operator recursively down all sub-lists. For example a regular list reverse:
+
+    ((2 3 5)(7 11 13)) _~
+    = (7 11 13) (2 3 5)
+
+But with recursive reverse:
+
+    ((2 3 5)(7 11 13)) _~^
+    = (13 11 7) (5 3 2)
+
+Numeric binary operators can have the cut modifier `` ` `` applied. When applied to lists, the cut modifier results in the longer list simply being truncated. Modifying the example from the Binary Operators section:
+
+    (2 3 5) +` (2 3 5 7)
+    = 4 6 10
 
 # Parentheses and `$`
 
@@ -123,35 +134,44 @@ For-each blocks also work with binary operators, though in this case the operato
     [(2 3 5 7)(11 13 17) 19 @]2
     = 5 17 ()
 
-This because there is no syntactical ambiguity binary operators as there would be with unary operators, and doing so allows for-each assignments to be syntactically identical. Note that with binary operators, the right-hand operator can also be for-eached. Using the cons operator `::` (prepend number to list) as an example:
+Note that with binary operators, the right-hand operator can also be for-eached. Using the cons operator `::` (prepend number to list) as an example:
 
     2[::(3 5)(7 11)]
     = (2 3 5) (2 7 11)
 
-# Operator Modifiers
+# Concatenation
 
-_Note: not yet implemented in the new F# port_
+Concatenation is the "default" operator and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
 
-Some operators types can be modified systematically. 
+    2 3 5 7
 
-List unary operators can have the recursive modifier `^` applied. This applies the operator recursively down all sub-lists. For example a regular list reverse:
+Another example:
 
-    ((2 3 5)(7 11 13)) _~
-    = (7 11 13) (2 3 5)
+    (2 3)(5 7)
 
-But with recursive reverse:
+It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`. Note that the top-level list never has its parentheses displayed: this would violate the number-list duality, as in the case of `(3)`.
 
-    ((2 3 5)(7 11 13)) _~^
-    = (13 11 7) (5 3 2)
+A special "append-all" syntax is available, which incorporates a list directly within the containing list:
 
-Numeric binary operators can have the cut modifier `` ` `` applied. When applied to lists, the cut modifier results in the longer list simply being truncated. Modifying the example from the Binary Operators section:
+    2 3 ;(5 7) 11
+    = 2 3 5 7 11
 
-    (2 3 5) +` (2 3 5 7)
-    = 4 6 10
+It is most useful with variables:
+
+    , = (2 3 5)
+    (2 3 ;, 7 11)
+    = 2 3 2 3 5 7 11
 
 # Assignment
 
-_Note: Out-of-date, the last update significantly augmented assignment._
+_Note: section-in-progress, the last update significantly augmented assignment._
+
+Assignment is an advanced concept within Primell. While the rest of the language is simple, assignment is a complex operator and in many cases, completely unlike anything else in Primell:
+
+  - Primell is otherwise a purely functional language with no mutability, and it is recommended that programmers familiarize themselves with the standard operators first.
+  - Unlike the rest of Primell, assignment operates right-to-left. This to allow for similar assignment mechanics from other languages to work (eg. `x = y = 3` in most programming languages will result in `y` being assigned `3`, then `x` being assigned that same value).
+  - Due to being right-to-left, it could not have the same precedence as the standard operators as that would cause ambiguities. It is therefore a step lower
+  - In addition to mutability, the mechanical results of an assignment operation are different from the standard operators.
 
 Assignment is a bit special in that it is both a binary operator and in a sense, an operator modifier. Assignment can modify binary operators in the way you would expect from other programming languages. For example, the following two lines are equivalent:
 
