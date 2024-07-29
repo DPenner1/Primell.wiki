@@ -160,8 +160,6 @@ It is most useful with variables:
 
 # Assignment
 
-_Note: section-in-progress, the last update significantly augmented assignment._
-
 Assignment is an advanced concept within Primell. While the rest of the language is simple, assignment is a complex operator and in many cases, completely unlike anything else in Primell:
 
   - Primell is otherwise a purely functional language with no mutability, and it is recommended that programmers familiarize themselves with the standard operators first.
@@ -197,6 +195,7 @@ In Primell, spaces are generally only necessary between integers. However, this 
 For readability, spaces are thus generally recommended between all operators and numbers with the following exceptions:
 
  1. When calculating constant values. For example,`2*2*5*5` to get the number 100, or `2..11` to get a list of primes between 2 and 11.
- 2. Between the index operator `@` and its operands (though there should still be one following complex `@$`)
- 3. Consecutive unary operators are written without spaces in between.
- 4. Unary operations performed directly on the `,`, `;` or `#` variables.
+ 2. Between the index operator `@` and its operands (though there should still be one following complex `@$`).
+ 3. The first unary operator on an object.
+ 4. Consecutive unary list operators are written without spaces in between.
+
