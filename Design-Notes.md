@@ -11,7 +11,7 @@ Goals:
 
   - Minimalism
   - Intuitiveness, for very particular people
-  - Being nonrestrictive, allowing the programmer to <s>make mistakes</s> achieve greatness
+  - Being non-restrictive, allowing the programmer to <s>make mistakes</s> achieve greatness
 
 # Miscellaneous design notes
 
@@ -19,7 +19,7 @@ Goals:
 
 Striving for minimalism, Primell has a relatively simple syntax. Most of Primell's power comes from its operators and their modifiers, so most symbols are used to define those. 
 
-Additionally, the syntax is designed such that spaces should generally not be necessary except for separating items in a list. This is so Primell can be well minified, for when it inevitably replaces JavaScript. Occasionally, a lack of spaces does result in different programs, but those cases are the programmer's fault. For example, the syntax for starting a comment is `~~`. That's the same as unary negation symbol twice, but why would you do that? 
+Additionally, the syntax is designed such that spaces should generally not be necessary except for separating items in a list. This is so Primell can be well-minified for when it inevitably replaces JavaScript. Occasionally, a lack of spaces does result in different programs, but those cases are the programmer's fault. For example, the syntax for starting a comment is `~~`. That's the same as unary negation symbol twice, but why would you do that? 
 
 ## Type system
 
