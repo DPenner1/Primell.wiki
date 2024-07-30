@@ -13,6 +13,15 @@ Goals:
   - Intuitiveness, for very particular people
   - Being non-restrictive, allowing the programmer to <s>make mistakes</s> achieve greatness
 
+
+# Minimalism vs Intuitiveness
+
+One of Primell's goals is minimalism. The fewer syntax and execution rules, the better. However, it should still be relatively intuitive to to the average programmer, at least in simple cases (and when you use the non-restricted source version, Listell).
+
+Order of execution is one area where these two conflict a little. Primell maintains a relatively strict left-to-right order of execution. This flies in the face of standard math conventions, eg. `2 + 3 * 5` will result in 25 in Primell. Ultimately here, minimalism won out. Primell is just numbers, list and operators, and so is intended to have a lot of operators. If there was an order-of-operator hierarchy, that could get out of hand extremely quickly, and user-defined operators are planned for the future.
+
+One very specific case where the language designer dislikes the unintuitive result of minimalism is the unary negation operator. To fit with the strict left-to-right order, all unary operators are placed after their operand. This works for increment/decrement operators (next prime/prev prime in Primell) `2++`, `5--`, but no one usually puts the negation afterwards. Worse yet, due to the strong distinction Primell draws between unary and binary operators, the syntax doesn't allow for the standard `-` sign to be used for both unary and binary purposes. So right now, negate is specified with a tilde like `2~`, but the designer is looking for better on this. 
+
 # Syntax
 
 Striving for minimalism, Primell has a relatively simple syntax. Most of Primell's power comes from its operators and their modifiers, so most symbols are used to define those. 
@@ -25,11 +34,11 @@ _Using Listell code, the intended unrestricted source version of Primell._
 
 Interesting design choice of what should happen if you have `x = (1 2 3)` and then write `(x 4 5 6)`, should it result in `(1 2 3 4 5 6)` or `((1 2 3) 4 5 6)`? The original C# version did the former, but it now does the latter.
 
-Under syntactical minimalism, it should do the former, because you could easily specify `((x) 4 5 6)` if you wanted to achieve the latter result. However, this approach causes an unintuitive result combined with Primell's immediate evaluation. 
+Under syntactical minimalism, it should do the former, because you could easily specify `((x) 4 5 6)` if you wanted to achieve the latter result. However, under mechanical minimalism it should do the latter: the variable contains a single object to be added to the list. The tie breaker is an unintuitive result of the append-all strategy combined with Primell's immediate evaluation. 
 
 Consider trying to initialize multiple new variables: `(y z) = (1 2)`. This _looks_ like it should initialize `y` and `z` with `1` and `2`, but Primell actually immediate evaluates and initializes `y` and `z` to empty lists (because what _looks_ like variables are actually nullary operators which produce a result when called - assignment merely functions as a way to define the nullary operator). 
 
-Under the former "append-all" strategy, they would get concatenated and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter by default, but a syntax is available for the "append-all" strategy, prefixing with a semi-colon: `(;x 4 5 6)`
+With "append-all", they would get concatenated and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter by default, but a syntax is available for the "append-all" strategy, prefixing with a semi-colon: `(;x 4 5 6)`
 
 # Type system
 
@@ -44,14 +53,6 @@ Current examples of datatype blurriness are:
   - Lists are themselves a regular datatype and can thus be elements of other lists (nested lists)
 
 Future examples will include strings (effectively just syntactic sugar) and first-class operators, where operators themselves are types within Primell.
-
-# Minimalism vs Intuitiveness
-
-One of Primell's goals is minimalism. The fewer syntax and execution rules, the better. However, it should still be relatively intuitive to to the average programmer, at least in simple cases (and when you use the non-restricted source version, Listell).
-
-Order of execution is one area where these two conflict a little. Primell maintains a relatively strict left-to-right order of execution. This flies in the face of standard math conventions, eg. `2 + 3 * 5` will result in 25 in Primell. Ultimately here, minimalism won out. Primell is just numbers, list and operators, and so is intended to have a lot of operators. If there was an order-of-operator hierarchy, that could get out of hand extremely quickly, and user-defined operators are planned for the future.
-
-One very specific case where the language designer dislikes the unintuitive result of minimalism is the unary negation operator. To fit with the strict left-to-right order, all unary operators are placed after their operand. This works for increment/decrement operators (next prime/prev prime in Primell) `2++`, `5--`, but no one usually puts the negation afterwards. Worse yet, due to the strong distinction Primell draws between unary and binary operators, the syntax doesn't allow for the standard `-` sign to be used for both unary and binary purposes. So right now, negate is specified with a tilde like `2~`, but the designer is looking for better on this. 
 
 # Future
 
