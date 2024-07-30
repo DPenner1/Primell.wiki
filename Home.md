@@ -34,7 +34,7 @@ There is additionally a `$` symbol for altering the order-of-execution, forcing 
 
 # Concatenation
 
-Concatenation is the "default" operator and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
+Concatenation is the default "operator" and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
 
     (2 3)(5 7)
 
@@ -50,6 +50,8 @@ It is most useful with variables:
     , = (2 3 5)
     (2 3 ;, 7 11)
     = 2 3 2 3 5 7 11
+
+Similar standard operators are also available for prepend, append and concatenate: `<::`, `::>`, `<::>`
 
 # Standard Operators
 
@@ -154,14 +156,14 @@ In order to have for-each apply across operators, Primell provides an extended s
     [(2 3 5)(7 11 13) | _~_>]
     = (3 2) (11 7)
 
-Binary operators can also be used in a for-each chain, with the right operand provided in-place ``
+Binary operators can also be used in a for-each chain, with the right operand provided in-place:
     
     [(2 3 5)(7 11 13) | _~_> +(3 5)]
     = (6 7) (14 12)
 
-Note that with binary operators, the right-hand operator can also be for-eached, with the operator placed inside the `[]` to distinguish it from the normal left-handed for-each. Using the cons operator `::` (prepend number to list) as an example:
+Note that with binary operators, the right-hand operand can also be for-eached, with the operator placed inside the `[]` to distinguish it from the normal left-handed for-each. Using the prepend operator `<::` as an example:
 
-    2[::(5 7)(11 13)]
+    2[<::(5 7)(11 13)]
     = (2 5 7) (2 7 11)
 
 Yes, right-handed for-each can be combined with the left-handed for-each, but it would be irresponsible to demonstrate such great power.
