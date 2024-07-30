@@ -13,7 +13,7 @@ Goals:
   - Intuitiveness, for very particular people
   - Being non-restrictive, allowing the programmer to <s>make mistakes</s> achieve greatness
 
-# General Syntax
+# Syntax
 
 Striving for minimalism, Primell has a relatively simple syntax. Most of Primell's power comes from its operators and their modifiers, so most symbols are used to define those. 
 
