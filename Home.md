@@ -114,32 +114,38 @@ Additionally, the `$` symbol can be used as in Haskell to force the right side t
 
     2 +$ 5 * 3
 
-The above example is not, however, recommended. The main use case of `$` is to avoid too many nested parentheses. This would occur if the right-side is much more complex than the left, especially in the case of assignments:
-
-    , =$ (2 3 5) + (5 7 11) * 2
-
-Note that the comma is a variable, executing as a nullary operator in this instance.
+The above example is not, however, recommended. The main use case of `$` is to avoid too many nested parentheses, and one set is not a lot.
 
 # For-each blocks
 
-_Note: For-each blocks may change and ultimately become operator modifiers - there is syntactical unintuitiveness when they get chained, does the result of a foreach block itself get for-eached on the next operator or not? Answering one way or the other requires a pair of nesting brackets to break the default._
-
 Primell can automatically apply operators to all items in a loop in a for-each block specified by `[]`. For example, with the list reverse `_~` operator:
 
-    [(2 3 5)(7 11)]_~
-    = (5 3 2) (11 7)
+    [(2 3 5)(7 11 13)]_~
+    = (5 3 2) (13 11 7)
 
 _Note: Unary numeric operators already default to for-each semantics on lists and so should not produce different results._
 
-For-each blocks also work with binary operators, though in this case the operator goes inside the brackets. For example, with the indexing `@` operator:
+The for-each applies only to the immediate contents, successive operators get applied normally:
 
-    [(2 3 5 7)(11 13 17) 19 @]2
-    = 5 17 ()
+    [(2 3 5)(7 11 13)]_~_>
+    = (13 11 7)
 
-Note that with binary operators, the right-hand operator can also be for-eached. Using the cons operator `::` (prepend number to list) as an example:
+In order to have for-each apply across operators, Primell provides an extended syntax, where the for-each chain is demarcated with a `|`:
+
+    [(2 3 5)(7 11 13) | _~_>]
+    = (3 2) (11 7)
+
+Binary operators can also be used in a for-each chain, with the right operand provided in-place ``
+    
+    [(2 3 5)(7 11 13) | _~_> +(3 5)]
+    = (6 7) (14 12)
+
+Note that with binary operators, the right-hand operator can also be for-eached, with the operator placed inside the `[]` to distinguish it from the normal left-handed for-each. Using the cons operator `::` (prepend number to list) as an example:
 
     2[::(5 7)(11 13)]
     = (2 5 7) (2 7 11)
+
+Yes, right-handed for-each can be combined with the left-handed for-each, but it would be irresponsible to demonstrate such great power.
 
 # Concatenation
 
