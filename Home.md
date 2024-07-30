@@ -120,14 +120,16 @@ The above example is not, however, recommended. The main use case of `$` is to a
 
 Note that the comma is a variable, executing as a nullary operator in this instance.
 
-# Foreach blocks
+# For-each blocks
+
+_Note: For-each blocks may change and ultimately become operator modifiers - there is syntactical unintuitiveness when they get chained._
 
 Primell can automatically apply operators to all items in a loop in a for-each block specified by `[]`. For example, with the list reverse `_~` operator:
 
     [(2 3 5)(7 11)]_~
     = (5 3 2) (11 7)
 
-_Note: Unary numeric operators default to for-each semantics on lists already and so should not produce different results._
+_Note: Unary numeric operators already default to for-each semantics on lists and so should not produce different results._
 
 For-each blocks also work with binary operators, though in this case the operator goes inside the brackets. For example, with the indexing `@` operator:
 
@@ -136,8 +138,8 @@ For-each blocks also work with binary operators, though in this case the operato
 
 Note that with binary operators, the right-hand operator can also be for-eached. Using the cons operator `::` (prepend number to list) as an example:
 
-    2[::(3 5)(7 11)]
-    = (2 3 5) (2 7 11)
+    2[::(5 7)(11 13)]
+    = (2 5 7) (2 7 11)
 
 # Concatenation
 
