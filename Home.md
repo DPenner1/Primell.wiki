@@ -32,6 +32,25 @@ Primell has a strong default of treating all operators equally, with a left-to-r
 
 There is additionally a `$` symbol for altering the order-of-execution, forcing the right-hand side to be fully evaluated first, in a manner similar to Haskell's `$`.
 
+# Concatenation
+
+Concatenation is the "default" operator and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
+
+    (2 3)(5 7)
+
+It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`. Note that the top-level list never has its parentheses displayed: this would violate the number-list duality, as in the case of `(3)`.
+
+A special "append-all" syntax is available, which incorporates a list directly within the containing list:
+
+    2 3 ;(5 7) 11
+    = 2 3 5 7 11
+
+It is most useful with variables:
+
+    , = (2 3 5)
+    (2 3 ;, 7 11)
+    = 2 3 2 3 5 7 11
+
 # Standard Operators
 
 _This section describes how the standard operators work in general, see the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators) page for each individual operator's function._ 
@@ -146,25 +165,6 @@ Note that with binary operators, the right-hand operator can also be for-eached,
     = (2 5 7) (2 7 11)
 
 Yes, right-handed for-each can be combined with the left-handed for-each, but it would be irresponsible to demonstrate such great power.
-
-# Concatenation
-
-Concatenation is the "default" operator and has lowest priority. It is simply writing two objects (number or list) next to each other, creating a list:
-
-    (2 3)(5 7)
-
-It is important to note that `2 3 5 7` and `(2 3)(5 7)` are respectively a 4-item list, and a 2-item list each containing a 2-item list. In terms of lower operator precedence, `2 3 * 5` produces `2 15`. Note that the top-level list never has its parentheses displayed: this would violate the number-list duality, as in the case of `(3)`.
-
-A special "append-all" syntax is available, which incorporates a list directly within the containing list:
-
-    2 3 ;(5 7) 11
-    = 2 3 5 7 11
-
-It is most useful with variables:
-
-    , = (2 3 5)
-    (2 3 ;, 7 11)
-    = 2 3 2 3 5 7 11
 
 # Assignment
 
