@@ -122,7 +122,7 @@ Note that the comma is a variable, executing as a nullary operator in this insta
 
 # For-each blocks
 
-_Note: For-each blocks may change and ultimately become operator modifiers - there is syntactical unintuitiveness when they get chained._
+_Note: For-each blocks may change and ultimately become operator modifiers - there is syntactical unintuitiveness when they get chained, does the result of a foreach block itself get for-eached on the next operator or not? Answering one way or the other requires a pair of nesting brackets to break the default._
 
 Primell can automatically apply operators to all items in a loop in a for-each block specified by `[]`. For example, with the list reverse `_~` operator:
 
