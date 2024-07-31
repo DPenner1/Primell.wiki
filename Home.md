@@ -33,7 +33,16 @@ Primell has a strong default of treating all operators equally, with a left-to-r
   4. Assignment (right-to-left, advanced users only)
   5. Concatenation
 
-There is additionally a `$` symbol for altering the order-of-execution, forcing the right-hand side to be fully evaluated first, in a manner similar to Haskell's `$`.
+Parentheses work as in normal mathematics, increasing the operation order priority of its contents:
+
+    5 * (7 + 3)
+    = 50
+
+There is additionally a `$` symbol for altering the order-of-execution, forcing the right-hand side to be fully evaluated first, in a manner similar to Haskell's `$`: 
+
+    5 *$ 7 + 3
+
+The above example is not, however, recommended. The main use case of `$` is to avoid too many nested parentheses, and one set is not a lot <sup>[citation needed]</sup>.
 
 # Concatenation
 
@@ -48,11 +57,11 @@ A special "append-all" syntax is available, which incorporates a list directly w
     2 3 ;(5 7) 11
     = 2 3 5 7 11
 
-It is most useful with variables:
+It is most useful with variables (noting `,` is the standard example variable in Primell):
 
-    , = (2 3 5)
-    (2 3 ;, 7 11)
-    = 2 3 2 3 5 7 11
+    , = (5 7)
+    (2 3 ;, 11)
+    = 2 3 5 7 11
 
 Similar standard operators are also available for prepend, append and concatenate: `<::`, `::>`, `<::>`
 
@@ -61,8 +70,6 @@ Similar standard operators are also available for prepend, append and concatenat
 _This section describes how the standard operators work in general, see the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators) page for each individual operator's function._ 
 
 Numbers and lists wouldn't mean much at all without being able to perform operations on them. Operators are classed by how many arguments they take, along with whether they are a primarily numeric or list operator. List operators easily act on numbers as a one-item list, however, in some cases a numeric operator working on lists can be trickier.
-
-Also, take note that Primell is strongly a left-to-right programming language with little operator precedence.
 
 ## Binary Operators
 
@@ -83,12 +90,17 @@ With a list and a number, Primell applies a foreach-style approach
     2 + (2 3 5 7)
     = 4 5 7 9
 
-For an example of Primell's power, take List-numeric binary operators like the indexing operator `@`. In most programming languages, it is effectively a binary operator, taking a list and a numeric argument and returning a number. Primell requires all operators to operate on lists so extends this functionality. It is best to start with an example:
+For an example of Primell's power, take the indexing operator `@`, a list-numeric binary operator. In most programming languages, it is effectively a binary operator, taking a list and a numeric argument and returning a number. Primell requires all operators to operate on lists so extends this functionality. It is best to start with an example:
 
     (11 13 17 19 23)@(3 2)
     = 19 17
 
-As can be seen, the index operator simultaneously requests two indexes as specified by the right-hand side. This really is still applying a foreach-style approach to the numeric argument against the list argument. It can especially get out of hand with nested lists though:
+As can be seen, the index operator simultaneously requests two indexes as specified by the right-hand side. In Listell, this can be combined with the range operator `..` to achieve list slicing, as is available in some languages like Python or F#:
+
+    (5 10 11 14 17 19 20)@(2..6)
+    = 11 14 17 19
+
+Note that this really is still applying a foreach-style approach to the numeric argument against the list argument. It can especially get out of hand with nested lists though:
 
     (11 13 (17 19) 23)@((3 2)(2 3))
     = (23 (17 19)) ((17 19) 23)
@@ -97,11 +109,10 @@ As can be seen, the index operator simultaneously requests two indexes as specif
 
 Unary operators take one argument, with the operator written after them, like `2++`. They can also be chained easily, though this can be abused:
 
-    2 ++ `~ --
+    (2 5 11)++ ~ _>
+    = -7 -3
 
-These are the increment, binary not, decrement operators, and produces -1. Note that integers in Primell can be arbitrarily large, so the "binary not" acts on the binary representation of the integer with no leading 0s. _(TODO: note this example needs re-work... increment and decrement target nearest prime, and binary not is not yet implemented)_
-
-With unary numeric operators, a foreach-style approach is once again adopted.
+In order, these were the next prime, negation and tail operators (tail returns indexes 1+). As can be seen, numeric unary operators are automatically applied to each element when given a list operand. Unary list operators are visually easy to spot, as they are always prefixed with an underscore `_`. 
 
 ## Nullary Operators
 
@@ -128,21 +139,9 @@ Numeric binary operators can have the cut modifier `` ` `` applied. When applied
     (2 3 5) +` (2 3 5 7)
     = 4 6 10
 
-# Parentheses and `$`
-
-Parentheses work as in normal mathematics, increasing the operation order priority of its contents. So taking the example from the Binary Operators section, we can produce the mathematically expected result of 17 with parentheses:
-
-    2 + (5 * 3)
-
-Additionally, the `$` symbol can be used as in Haskell to force the right side to be evaluated before the left, so the above is equivalently:
-
-    2 +$ 5 * 3
-
-The above example is not, however, recommended. The main use case of `$` is to avoid too many nested parentheses, and one set is not a lot.
-
 # For-each blocks
 
-Primell can automatically apply operators to all items in a loop in a for-each block specified by `[]`. For example, with the list reverse `_~` operator:
+Primell can automatically apply operators to all items in a loop in a for-each block specified by `[]` (also referred to as a mapping in functional languages). For example, with the list reverse `_~` operator:
 
     [(2 3 5)(7 11 13)]_~
     = (5 3 2) (13 11 7)
@@ -154,7 +153,7 @@ The for-each applies only to the immediate contents, successive operators get ap
     [(2 3 5)(7 11 13)]_~_>
     = (13 11 7)
 
-In order to have for-each apply across operators, Primell provides an extended syntax, where the for-each chain is demarcated with a `|`:
+In order to have for-each apply across operators, Primell provides an extended syntax, where the mapping chain is demarcated with a `|`:
 
     [(2 3 5)(7 11 13) | _~_>]
     = (3 2) (11 7)
@@ -200,6 +199,8 @@ The interpreter allows setting some configuration options on source code interpr
 - The primes-only source restriction can be disabled, but that would be sad.
 - Numbers can be inputted in any base up to 64
 - Various boolean definitions can be set
+
+Run the interpreter command `?set` to see the full list of settings.
 
 # Style Guide
 
