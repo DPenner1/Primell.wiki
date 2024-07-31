@@ -46,6 +46,7 @@ Variables implicitly execute as nullary operators, producing a value from the vo
 
 ## List Binary Operators
 
+ - `<::>`: Concatenate two lists together
  - `?`: Conditional, if the left-item is truth, return of the head of the right item, else return tail of the right item
  - `?~`: Negative Conditional, if the left-item is false, return head of the right item, else return tail of the right item
  - `?/`, `?~/`, `?\`, `?~\`: Conditional branching, see "Branches of Truth" article for details (TODO)
@@ -57,11 +58,12 @@ _The Conditional operators will likely be specialized in the future, intuitively
 
 ## List-Numeric Binary Operators
 
- - `@`: Index: Whether you are a programmer who does not know indexing, or a non-programmer looking at Primell, I am impressed.
+ - `@`: Index. I'm not explaining this. If you are a programmer who does not know indexing, or a non-programmer looking at Primell, I am impressed.
+ - `::>`: Append a number to the list
 
 ## Numeric-List Binary Operators
 
- - `::`: Cons: Prepend number to list
+ - `<::`: Cons: Prepend a number to the list
 
 # Assignment
 
