@@ -1,15 +1,16 @@
 # Nullary Operators
 
- - `,`, `,,`, `,,,`, etc: Variables. In Primell, it is very easy to number keep track of your variables as they are simply a number of commas. For easy access to infinite lists, `,,,` is system-initialized to an infinite list of empties while `,,,,,` is system-initialized to an infinite list of zeroes.
  - `:,`: Solicits user to input a csv (not implemented)
  - `:"`: Solicits user to input a string (notoriously difficult with prime source restriction - also the symbol will probably change to something more intuitive like `:"`)  (not implemented)
+
+Variables implicitly execute as nullary operators, producing a value from the void. Practically any string that does not conflict with existing syntax will be taken to be a variable. With the restricted source configuration, these must be symbols only. In Primell, strings of `,` are the standard, with `,,,` and `,,,,,` pre-initialized to infinite lists of empties and zeroes respectively.
 
 # Unary Operators
 
 ## Numeric Unary Operators
 
  - `Γ`: Gamma function (not yet implemented)
- - `++`: Next, produces the next prime.
+ - `++`: Next, produces the next prime
  - `--`: Previous, produces the previous prime. `2--` produces NaN.
  - `+-`: Round to nearest prime
  - `~`: Negate
