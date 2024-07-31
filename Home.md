@@ -2,6 +2,8 @@
 
 Primell is a Lisp-inspired, APL-misinformed toy programming language whose main gimmick is restricted source: only symbols and prime numbers are allowed (which means this is a programming language that won't let you write 0 or 1).
 
+A "serious" version called Listell is configurable, without the source restriction.
+
 # Data Types
 
 There only exists two fundamental data types: Numbers and Lists, with all operators universally working on both. 
@@ -15,7 +17,8 @@ Lists in Primell are not really lists but they are more like dynamic arrays. Her
 - Can be arbitrarily nested
 - Attempting to access an index not yet set returns an empty list
    - Setting an index beyond the length of the list implicitly fills the list up to that point with empty lists
-   - Attempting to set a negative index is simply an assignment into the void
+   - Setting a negative index implicitly shifts the list over, that negative index is now index 0
+   - (setting out of bounds indexes is not yet implemented, but this is the intent)
 - A 1-element list is automatically unboxed. After all, it's not really a list if there's only one item in it!
 
 A corollary of that last point is that a number can be treated as a one-element list in every context. It also means that there's an argument to be made that Primell really has one data type, exhibiting some sort of number-list duality like the wave-particle duality in physics... wait, this is meant to be a toy programming language, not deep philosophy, so on with it!
@@ -188,7 +191,7 @@ This is similar syntax as other languages, though do note that unlike the C-fami
     , = ,_~
     , =_~
 
-Additionally, as you have run these examples, you may have noted Primell generally outputs the result of each line. This output is by default suppressed when the last operation performed is an assignment, under the assumption that assignment is usually set-up for later calculation and not in itself useful to output.
+Additionally, as you have run these examples, you may have noted Primell generally outputs the result of each line, but did not for these examples. This is because output is suppressed by default when the last operation performed is an assignment, under the assumption that assignment is usually set-up for later calculation and not in itself useful to output.
 
 # Configuration
 
@@ -200,7 +203,7 @@ The interpreter allows setting some configuration options on source code interpr
 
 # Style Guide
 
-In Primell, spaces are generally only necessary between integers. However, this is mainly an artifact of the language design: The space key on the main designer's keyboard was damaged in a tragic coffee spill. 
+In Primell, spaces are generally only necessary between integers and identifiers. However, this is mainly an artifact of the language design: The space key on the main designer's keyboard was damaged in a tragic coffee spill. 
 
 For readability, spaces are thus generally recommended between all operators and numbers with the following exceptions:
 
