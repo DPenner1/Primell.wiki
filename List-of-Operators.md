@@ -3,7 +3,7 @@
  - `:,`: Solicits user to input a csv (not implemented)
  - `:"`: Solicits user to input a string (not implemented)
 
-Variables implicitly execute as nullary operators, producing a value from the void. Practically any string that does not conflict with existing syntax will be taken to be a variable. With the restricted source configuration, these must be symbols only. In Primell, strings of `,` are the standard, with `,,,` and `,,,,,` pre-initialized to infinite lists of empties and zeroes respectively.
+Variables implicitly execute as nullary operators, producing a value from the void. With the restricted source configuration, these must be strings of symbols only. In Primell, strings of `,` are the standard, with `,,,` and `,,,,,` pre-initialized to infinite lists of empties and zeroes respectively. (Note: the precise characters allowed/not allowed in identifiers is currently under revision.)
 
 # Unary Operators
 
