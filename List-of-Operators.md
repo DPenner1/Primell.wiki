@@ -1,7 +1,7 @@
 # Nullary Operators
 
  - `:,`: Solicits user to input a csv (not implemented)
- - `:"`: Solicits user to input a string (notoriously difficult with prime source restriction - also the symbol will probably change to something more intuitive like `:"`)  (not implemented)
+ - `:"`: Solicits user to input a string (not implemented)
 
 Variables implicitly execute as nullary operators, producing a value from the void. Practically any string that does not conflict with existing syntax will be taken to be a variable. With the restricted source configuration, these must be symbols only. In Primell, strings of `,` are the standard, with `,,,` and `,,,,,` pre-initialized to infinite lists of empties and zeroes respectively.
 
