@@ -11,7 +11,7 @@
  - `Γ`: Gamma function (not yet implemented)
  - `++`: Next, produces the next prime.
  - `--`: Previous, produces the previous prime. `2--` produces NaN.
- - `+-`: Round to nearest prime (not yet implemented)
+ - `+-`: Round to nearest prime
  - `~`: Negate
  - `` `~ ``: Bit-wise Not (not yet implemented)
 
