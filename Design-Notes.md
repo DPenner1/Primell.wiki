@@ -30,7 +30,7 @@ Additionally, the syntax is designed such that spaces should generally not be ne
 
 ## Concatenation
 
-_Using Listell code, the intended unrestricted source version of Primell._
+_Using Listell code, the unrestricted source version of Primell._
 
 Interesting design choice of what should happen if you have `x = (1 2 3)` and then write `(x 4 5 6)`, should it result in `(1 2 3 4 5 6)` or `((1 2 3) 4 5 6)`? The original C# version did the former, but it now does the latter.
 
@@ -62,8 +62,9 @@ The initial batch of post-F#-port change will concentrate on
 
   - Adding more expected operators, especially if they existed in the C# version.
   - One of the main points of switching to F# was easier handling of infinite lists, but I mostly ignored those as I was working on the port
+  - Strings, and output more generally
   - Operator modifiers, which worked in the C# version, but haven't yet been implemented in F#
-  - Getting the "serious" version working. Making a separate Listell grammar file will likely come of this.
+  - Rough-cut of Listell works now, but still no setting to switch between Prime operators and normal versions (`++` for next prime vs increment).
   - Further testing/fixes on assignment/indexing functionality. Primell mostly sticks to functional programming except for assignments to variables (and indexes thereof). The way I set-up the data structures in F#, while nice for most other purposes, made assignment to sub-indexes very challenging.
 
 Once that initial batch has progressed well, the main goal I want to hit is first-class operators and user-defined operators. The solution I'm designing for effectively does both simultaneously. This will augment Primell's all-in-one type system. Source files themselves will be considered operators, and thus can be called from other files. A large part of it is planned to effectively mimic Lisp's quote functionality, and this should also help with a better implementation for the conditional operators.
