@@ -40,6 +40,15 @@ Consider trying to initialize multiple new variables: `(y z) = (1 2)`. This _loo
 
 With "append-all", they would get concatenated and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter by default, but a syntax is available for the "append-all" strategy, prefixing with a semi-colon: `(;x 4 5 6)`
 
+## Assignment
+
+In the end, several factors pushed into a more complicated assignment function then was strictly necessary. For assignment, intuitiveness definitely won out over minimalism. It was entirely possible to created a left-to-right assignment like `3 -> x` that acted just like all the other operators, but:
+
+  - The syntax for assigning to index would be clunkier, requiring parentheses or `$`: `3 -> (x@2)`, `3 ->$ x@2`
+  - The `x = 3` syntax is generally well-understood
+  - Doing so allowed additional porting of the combined operator/assignment syntax present in other languages, though Primell does switch the order as compared to the C-family: `x =+ 3`
+  - As the differences crept up, it just made sense to treat assignment as an independent concept within Primell
+
 # Type system
 
 Primell's type system is what the language designer would call "monolithic."
