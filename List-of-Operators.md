@@ -23,7 +23,8 @@ Variables implicitly execute as nullary operators, producing a value from the vo
  - `_~`: Reverses the list
  - `__`: Flatten, returns the list, with each sub-list being "deconstructed" and added to the list in-place, eg. `((2 3) 5)__` = `(2 3 5)`
  - `_@`: Sort (not yet implemented)
- - `_:`: Solicits user input Primell code, passing in an operand (not implemented)
+ - `:_`: Solicits user input Primell code, passing in an operand (not implemented)
+ - `:>"`: Outputs a string
 
 # Binary Operators
 
