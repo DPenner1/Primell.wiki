@@ -51,7 +51,9 @@ In the end, several factors contributed to a more complicated assignment functio
   - The syntax for assigning to index would be clunkier, requiring parentheses or `$`: `3 -> (x@2)`, `3 ->$ x@2`
   - The `x = 3` syntax is generally well-understood
   - Doing so allowed additional porting of the combined operator/assignment syntax present in other languages, though Primell does switch the order as compared to the C-family: `x =+ 3`
-  - As the differences crept up, it just made sense to treat assignment as an independent concept within Primell
+  - Assignment is primarily to store values for later calculations, usually not for the assignment result itself
+
+As the differences crept up, it just made sense to treat assignment as an independent concept within Primell and draw parallels to the standard operators when possible, rather than the previous approach of considering it a standard operator and slowly adding exceptions to make it behave more intuitively.
 
 # Type system
 
