@@ -40,6 +40,10 @@ Consider trying to initialize multiple new variables: `(y z) = (1 2)`. This _loo
 
 With "append-all", they would get concatenated and produce a singular empty list (which I don't know if the code maintains a reference to one of the variables or indeed what I would even want to happen next). So Primell does the latter by default, but a syntax is available for the "append-all" strategy, prefixing with a semi-colon: `(;x 4 5 6)`
 
+The prefix vs postfix semi-colon was a design decision itself: The main issue thing is having it prefix better fits the left-to-right evaluation order of Primell. A post-fix would mean that Primell is done evaluating the object, only to learn right after that it actually needs to append to the object it thought it finished. In addition the post-fix would be a little ambiguous `(x; 4 5 6)`, would that produce `((1 2 3 4)(5 6))` or `(1 2 3 4 5 6)`? Ambiguity could be resolved with yet another syntax (eg. `;;` for really append-all), but the prefix is unambiguous and works. 
+
+While not explicitly considered in the design, this ended up working for conditional operators. With both pre-fix and post-fix append, it ends up being impossible to determine what the head and tail of list end up being (in the case of operator applied to head returning an empty list, an append then adds to that empty list "shifting" the tail into the head). With the pre-fix, it allows straightforward evaluation of that one term, and if it results in an empty list, the next one in a possible `;` chain. But, it at least allows the tail to remain unevaluated even if the head necessarily must be.
+
 ## Assignment
 
 In the end, several factors contributed to a more complicated assignment function than was strictly necessary. Intuitiveness definitely won out over minimalism here. It was entirely possible to create a left-to-right assignment like `3 -> x` that acted like all the other operators, but:
