@@ -68,6 +68,14 @@ Current examples of datatype blurriness are:
   - Strings exist in syntax only: they are converted to a list of numbers
   - Lists are themselves a regular datatype and can thus be elements of other lists (nested lists)
 
+## Infinite Lists
+
+In order to not error, lists get virtually extended with empty entries as needed. This is most notable when indexing, but also occurs with binary numeric operators, whose default is to add list items with like-indexes (and so virtually extends the shorter one).
+
+But, infinities are weird. For example, what if you've generated an infinite list of primes and then try to reverse that list? Because Primell does not error, it produces the most reasonable result possible despite this being a conventionally undefined operation. In scenarios like this, the design is to "bump" the infinity, ie. a larger infinity. Generally the sequences generated would be countably infinite, and so we take an uncountable infinity.
+
+In less mathy terms, because of the undefined result at infinity, we just take a larger infinity so there's more virtual extension of empty entries. So reversing any infinite list results in an infinite list of empty entries! Note there's more infinite weirdness here. Because Primell is at its core a functional language, it does not maintain a memory of previous entries. So reversing an infinite list twice does not get you the original list back (unless it was infinite empties to begin with).
+
 # Future
 
 I spent most of my free time in July 2024 learning F# and porting the original C#. The goal was getting the existing examples to work. In the end I discovered the Turing machine example didn't actually work correctly in the original C#, so that absolved me of the hardest work. Development will now slow to a sustainable pace.
