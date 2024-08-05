@@ -5,7 +5,7 @@ In Primell, indexing is just another operator `@`. Lists in Primell are zero-ind
   - Indexing past the end of a list returns an empty entry: `(2 3)@3` = `()`
   - Accessing with a negative index starts indexing from the end, with wrap-around: `(2 3 5 7)@(2~)` = `3`, `(2 3 5 7)@(5~)` = `7`
   - Accessing with a fractional value rounds to nearest integer first: `(2 3 5 7)@(5/3)` = `5`
-  - Accessing with any infinity or NaN returns an empty entry: `(2 3)@(2/(2-2))`
+  - Accessing with any infinity or NaN returns an empty entry: `(2 3)@(2/(2-2))` = `()`
   
 As a standard operator, indexing applies a for-each automatically when passed a list index instead of a numeric index, allowing selection of items from a list in any order:
 
@@ -24,3 +24,7 @@ In Listell, this can be combined with the range operator `..` for list-slicing, 
 # Assignment
 
 *section todo*
+
+# Assignment to index
+
+*section todo, but in simple cases this works exactly how you think it would based on other programming languages. In harder cases (multi-index, nested lists, sub-sub-index) the implementation isn't even tested yet*
