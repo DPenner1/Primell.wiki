@@ -27,4 +27,4 @@ In Listell, this can be combined with the range operator `..` for list-slicing, 
 
 # Assignment to index
 
-*section todo, but in simple cases this works exactly how you think it would based on other programming languages. In harder cases (multi-index, nested lists, sub-sub-index) the implementation isn't even tested yet*
+*section todo, but in simple cases this works exactly how you think it would based on other programming languages. In harder cases (multi-index, nested lists, sub-sub-index) the implementation isn't even fully tested yet, though at least appears to work for each of those cases individually*
