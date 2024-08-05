@@ -59,16 +59,12 @@ _The Conditional operators will likely be specialized in the future, intuitively
 
 ## List-Numeric Binary Operators
 
- - `@`: Index. I'm not explaining this. If you are a programmer who does not know indexing, or a non-programmer looking at Primell, I am impressed.
+ - `@`: Index, details at [Indexing and Assignment](https://github.com/DPenner1/Primell/wiki/Indexing-and-Assignment) page
  - `::>`: Append a number to the list
 
 ## Numeric-List Binary Operators
 
  - `<::`: Cons: Prepend a number to the list
-
-# Assignment
-
- _Section TODO_
 
 # Notes
 
