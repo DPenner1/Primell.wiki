@@ -70,7 +70,7 @@ Current examples of datatype blurriness are:
 
 ## Infinite Lists
 
-In order to not error, lists get virtually extended with empty entries as needed. This is most notable when indexing, but also occurs with binary numeric operators, whose default is to add list items with like-indexes (and so virtually extends the shorter one).
+In order to not error, lists get virtually extended with empty entries as needed. This is most notable when indexing, but also occurs with binary numeric operators, whose default with list operands is to operate across like-indexes (and so virtually extends the shorter one).
 
 But, infinities are weird. For example, what if you've generated an infinite list of primes and then try to reverse that list? Because Primell does not error, it tries to produce the most reasonable result possible despite this being a conventionally undefined operation. In scenarios like this, the design is to "bump" the infinity, ie. a larger infinity. Generally, lists generated would be countably infinite and so we take an uncountable infinity to resolve the ambiguity.
 
