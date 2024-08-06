@@ -76,6 +76,8 @@ But, infinities are weird. For example, what if you've generated an infinite lis
 
 In less mathy terms, because of the undefined result at infinity, we just take a larger infinity so there's more virtual extension of empty entries. So reversing any infinite list results in an infinite list of empty entries! Note there's more infinite weirdness here. Because Primell is at its core a functional language, it does not maintain a memory of previous operations. So reversing an infinite list twice does not get you the original list back (unless it was infinite empties to begin with).
 
+Note that at the moment, the implementation may have issues indexing into the small range between int.Max and infinity (exclusive bounds).
+
 # Future
 
 I spent most of my free time in July 2024 learning F# and porting the original C#. The goal was getting the existing examples to work. In the end I discovered the Turing machine example didn't actually work correctly in the original C#, so that absolved me of the hardest work. Development will now slow to a sustainable pace.
