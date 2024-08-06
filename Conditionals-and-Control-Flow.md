@@ -26,16 +26,24 @@ Up to this point, the conditional has behaved just like a standard operator (bes
 
 A standard operator would evaluate the entire right-hand side, resulting in `, = 5`, however the conditional operator completely skips evaluating the tail.
 
-Well, not completely
+Well, not completely. For most circumstances, that approximation is true. However, a conditional doesn't actually defer evaluation of the right-hand operand, otherwise it wouldn't even know what the head and tail are! It actually defers the evaluation of the *contents* of the right-hand side. While general deferred execution is not yet implemented in Primell, it's likely to mimic Lisp here, and a conditional acts as follows:
+
+    (boolean) ? ('head 'tail1 'tail2 ...)
+
+This is most notable when dealing with nullary operators (variables and some I/O operators). This allows defining a variable head/tail result:
+
+    , =$ 3 5 7
+    2?~,
+    = 5 7
+
+Another detail note is that with the concatenate-in-place `;` syntax, deferred execution is not always possible. In particular, if the "head" of a list is has the `;` prefix, then Primell will always evaluate it. This is because it could return an empty list and so the head would actually be the next item. If it is not an empty list though, the remainder of the tail will have deferred evaluation. For similar reasons, if the conditional operator is used as the operator in a right-handed for-each, then *any* `;` in the right-hand operand will cause full evaluation of the entire right-hand. If there are no `;` present in the right-handed for-each, that's madness, and will be implemented soon.
 
 # Branching
 
 *section todo*
 
-# Conditional loop
+# Conditional Loop
 
 *unimplemented intended feature*
-# Function call
 
-*unimplemented intended feature*
 
