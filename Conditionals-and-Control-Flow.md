@@ -24,7 +24,9 @@ Up to this point, the conditional has behaved just like a standard operator (bes
     ,
     = 3
 
-A standard operator would evaluate the entire right-hand side, resulting in `, = 5`, however the conditional operator completely skips evaluating the tail.
+A standard operator would evaluate the entire right-hand side, resulting in `, = 5`, however the conditional operator defers evaluation, in this case completely skipping the tail.
+
+## Excessive Detail
 
 Well, not completely. For most circumstances, that approximation is true. However, a conditional doesn't actually defer evaluation of the right-hand operand, otherwise it wouldn't even know what the head and tail are! It actually defers the evaluation of the *contents* of the right-hand side. While general deferred execution is not yet implemented in Primell, it's likely to mimic Lisp here, and a conditional acts as follows:
 
@@ -36,7 +38,7 @@ This is most notable when dealing with nullary operators (variables and some I/O
     2?~,
     = 5 7
 
-Another detail note is that with the concatenate-in-place `;` syntax, deferred execution is not always possible. In particular, if the "head" of a list is has the `;` prefix, then Primell will always evaluate it. This is so that Primell can figure out what the head and tail actually are. In particular the initial `;` term could evaluate an empty list and so the head would actually be the next item (or so on in a sequence of `;`). If it is not an empty list though, the remainder of the tail will still have deferred evaluation.
+Another detail note is that with the concatenate-in-place `;` syntax, deferred execution is not always possible. In particular, if the "head" of a list has the `;` prefix, then Primell will always evaluate it. This is so that Primell can figure out what the head and tail actually are. In particular the initial `;` term could evaluate an empty list and so the head would actually be the next item (or so on in a sequence of `;`). If it is not an empty list though, the remainder of the tail will still have deferred evaluation.
 
 For similar reasons, if the conditional operator is used as the operator in a right-handed for-each, then *any* `;` in the right-hand operand will cause full evaluation of the entire right-hand. If there are no `;` present in the right-handed for-each, that's madness, and will be implemented soon.
 
@@ -44,11 +46,13 @@ For similar reasons, if the conditional operator is used as the operator in a ri
 
 *Note: Branching currently has a few implementation bugs. Most examples here do not output currently (as Primell detects the last operation was assignment and so does not output... which is technically correct, but the branch should override that). Also branching is not yet supported in command-line REPL mode, it must be run as a file*
 
-Primell is a functional language and doesn't support control flow in the same way that procedural languages do. However, Primell does have a **branch** functionality which is half-way between a function call and a `goto` statement. It comes in three flavours: absolute `!|`, relative forward `!/` and relative backward `!\`. Branches execute a line of code as indicated by its numeric argument. For absolute branches, it executes the given line number, while the relative branches interpret the number as a relative offset from the current line number.
+Primell is a functional language and doesn't support control flow in the same way that procedural languages do. However, Primell does have a **branch** functionality which is half-way between a function call and a `goto` statement. It comes in three flavours: absolute `!|`, relative forward `!/` and relative backward `!\`. Branches execute a line of code as indicated by its numeric argument and returns the result in-place. For absolute branches, it executes the given line number, while the relative branches interpret the number as a relative offset from the current line number.
 
     , =+ 5
     2/2 !\
     = 10
+
+If branching to a non-integer line number, it follows the same rules as [indexing](https://github.com/DPenner1/Primell/wiki/Indexing-and-Assignment#indexing) to determine which line to execute.
 
 It's important to note though that branches are a standard unary numeric operator. This means that the default for-each can apply when given a list argument:
 
@@ -56,6 +60,8 @@ It's important to note though that branches are a standard unary numeric operato
     , =+ 7
     (2/2 2)!\
     = 17 24
+
+Branching can be effectively combined with the conditional operator to act as a conditional branch. The [Numbers to 100 example](https://github.com/DPenner1/Primell/blob/main/Examples/NumbersTo100.pll) demonstrates this with a conditional branch to the same line, establishing a recursive loop.
 
 # Conditional Loop
 
