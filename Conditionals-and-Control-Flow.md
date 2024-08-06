@@ -30,20 +30,37 @@ Well, not completely. For most circumstances, that approximation is true. Howeve
 
     (boolean) ? ('head 'tail1 'tail2 ...)
 
-This is most notable when dealing with nullary operators (variables and some I/O operators). This allows defining a variable head/tail result:
+This is most notable when dealing with nullary operators (variables and some I/O operators). It allows for defining a variable head/tail result:
 
     , =$ 3 5 7
     2?~,
     = 5 7
 
-Another detail note is that with the concatenate-in-place `;` syntax, deferred execution is not always possible. In particular, if the "head" of a list is has the `;` prefix, then Primell will always evaluate it. This is because it could return an empty list and so the head would actually be the next item. If it is not an empty list though, the remainder of the tail will have deferred evaluation. For similar reasons, if the conditional operator is used as the operator in a right-handed for-each, then *any* `;` in the right-hand operand will cause full evaluation of the entire right-hand. If there are no `;` present in the right-handed for-each, that's madness, and will be implemented soon.
+Another detail note is that with the concatenate-in-place `;` syntax, deferred execution is not always possible. In particular, if the "head" of a list is has the `;` prefix, then Primell will always evaluate it. This is so that Primell can figure out what the head and tail actually are. In particular the initial `;` term could evaluate an empty list and so the head would actually be the next item (or so on in a sequence of `;`). If it is not an empty list though, the remainder of the tail will still have deferred evaluation.
+
+For similar reasons, if the conditional operator is used as the operator in a right-handed for-each, then *any* `;` in the right-hand operand will cause full evaluation of the entire right-hand. If there are no `;` present in the right-handed for-each, that's madness, and will be implemented soon.
 
 # Branching
 
-*section todo*
+*Note: Branching currently has a few implementation bugs. Most examples here do not output currently (as Primell detects the last operation was assignment and so does not output... which is technically correct, but the branch should override that). Also branching is not yet supported in command-line REPL mode, it must be run as a file*
+
+Primell is a functional language and doesn't support control flow in the same way that procedural languages do. However, Primell does have a **branch** functionality which is half-way between a function call and a `goto` statement. It comes in three flavours: absolute `!|`, relative forward `!/` and relative backward `!\`. Branches execute a line of code as indicated by its numeric argument. For absolute branches, it executes the given line number, while the relative branches interpret the number as a relative offset from the current line number.
+
+    , =+ 5
+    2/2 !\
+    = 10
+
+It's important to note though that branches are a standard unary numeric operator. This means that the default for-each can apply when given a list argument:
+
+    , =+ 5
+    , =+ 7
+    (2/2 2)!\
+    = 17 24
 
 # Conditional Loop
 
 *unimplemented intended feature*
 
+# External code
 
+*unimplemented intended feature*
