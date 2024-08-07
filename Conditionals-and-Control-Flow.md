@@ -44,7 +44,7 @@ For similar reasons, if the conditional operator is used as the operator in a ri
 
 # Branching
 
-*Note: Branching currently has a few implementation bugs. Most examples here do not output currently (as Primell detects the last operation was assignment and so does not output... which is technically correct, but the branch should override that). Also branching is not yet supported in command-line REPL mode, it must be run as a file*
+*Note: Branching currently has a few implementation bugs, but this shows the intent. Also branching is not yet supported in command-line REPL mode, it must be run as a file*
 
 Primell is a functional language and doesn't support control flow in the same way that procedural languages do. However, Primell does have a **branch** functionality which is half-way between a function call and a `goto` statement. It comes in three flavours: absolute `!|`, relative forward `!/` and relative backward `!\`. Branches execute a line of code as indicated by its numeric argument and returns the result in-place. For absolute branches, it executes the given line number, while the relative branches interpret the number as a relative offset from the current line number.
 
