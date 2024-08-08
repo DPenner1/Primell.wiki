@@ -109,7 +109,7 @@ Unary operators take one argument, with the operator written after them, like `2
     (2 5 11)++ ~ _>
     = -7 -3
 
-In order, these were the next prime, negation and tail operators (tail returns indexes 1+). As can be seen, numeric unary operators are automatically applied to each element when given a list operand. Unary list operators are visually easy to spot, as they are usually prefixed with an underscore `_` (the exception being I/O operators, prefixed with `:`). 
+In order, these were the next prime, negation and tail operators (tail returns indexes 1+). As can be seen, numeric unary operators are automatically applied to each element when given a list operand. Unary list operators are visually easy to spot, as they are usually prefixed with an underscore `_` (the exception being I/O operators and code-execution operators). 
 
 ## Nullary Operators
 
