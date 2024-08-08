@@ -80,7 +80,7 @@ But, infinities are weird. For example, what if you've generated an infinite lis
 
 In less mathy terms, because of the undefined result at infinity, we just take a larger infinity so there's more virtual extension of empty entries. So reversing any infinite list results in an infinite list of empty entries! Note there's more infinite weirdness here. Because Primell is at its core a functional language, it does not maintain a memory of previous operations. So reversing an infinite list twice does not get you the original list back (unless it was infinite empties to begin with).
 
-Note that at the moment, the implementation may have issues indexing into the small range between int.Max and infinity (exclusive bounds).
+Because of the existence of infinite lists, Primell is of course implemented with lazy evaluation. However, it is designed to *look* like it's immediately evaluated. Operators with side effects trigger those side-effects per the left-to-right order of operations. Additionally, Primell does its best to keep track of what lists have infinite lengths and can shortcut evaluate if necessary. For example, indexing at infinity simply results in Primell returning an empty list, without having to evaluate all the way out there. However, at the moment, the implementation may have issues indexing into the small range between int.Max and infinity (exclusive bounds).
 
 # Future
 
