@@ -1,7 +1,7 @@
 # Nullary Operators
 
- - `:,`: Solicits user to input a csv (not implemented)
- - `:"`: Solicits user to input a string (not implemented)
+ - `<_`: Solicits user to input a csv list (not implemented)
+ - `<"`: Solicits user to input a string (not implemented)
 
 Variables implicitly execute as nullary operators, producing a value from the void. With the restricted source configuration, these must be strings of symbols only. In Primell, strings of `,` are the standard, with `,,,` and `,,,,,` pre-initialized to infinite lists of empties and zeroes respectively. (Note: the precise characters allowed/not allowed in identifiers is currently under revision.)
 
@@ -23,8 +23,8 @@ Variables implicitly execute as nullary operators, producing a value from the vo
  - `_~`: Reverses the list
  - `__`: Flatten, returns the list, with each sub-list being "deconstructed" and added to the list in-place, eg. `((2 3) 5)__` = `(2 3 5)`
  - `_@`: Sort (not yet implemented)
- - `:_`: Solicits user input Primell code, passing in an operand (not implemented)
- - `:>"`: Outputs a string
+ - `>_`: Outputs a csv list (not implemented)
+ - `>"`: Outputs a string
 
 # Binary Operators
 
@@ -48,14 +48,10 @@ Variables implicitly execute as nullary operators, producing a value from the vo
 ## List Binary Operators
 
  - `<::>`: Concatenate two lists together
- - `?`: Conditional, if the left-item is truth, return of the head of the right item, else return tail of the right item
- - `?~`: Negative Conditional, if the left-item is false, return head of the right item, else return tail of the right item
- - `?/`, `?~/`, `?\`, `?~\`: Conditional branching, see "Branches of Truth" article for details (TODO)
+ - `?`, `?~`: Conditional operator (if-else), details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page
  - `\`: List difference (like set difference, but duplicates matter) (not yet implemented)
  - `&`: List intersection (like set intersection, but duplicates matter) (not yet implemented)
- - `@#`: Index of, returns the numeric index of the right hand object in the left-hand list (empty list if not found) (not yet implemented)
-
-_The Conditional operators will likely be specialized in the future, intuitively you would want them to not even execute the branch they don't return, but Primell's immediate evaluation currently does._
+ - `@_`: Index of, returns the numeric index of the right hand object in the left-hand list (empty list if not found) (not yet implemented)
 
 ## List-Numeric Binary Operators
 
