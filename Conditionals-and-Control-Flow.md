@@ -44,22 +44,24 @@ For similar reasons, if the conditional operator is used as the operator in a ri
 
 # Branching
 
-*Note: Branching currently has a few implementation bugs, but this shows the intent. Also branching is not yet supported in command-line REPL mode, it must be run as a file*
+*Note: Branching is not yet supported in command-line REPL mode, it must be run as a file*
 
 Primell is a functional language and doesn't support control flow in the same way that procedural languages do. However, Primell does have a **branch** functionality which is half-way between a function call and a `goto` statement. It comes in three flavours: absolute `!|`, relative forward `!/` and relative backward `!\`. Branches execute a line of code as indicated by its numeric argument and returns the result in-place. For absolute branches, it executes the given line number, while the relative branches interpret the number as a relative offset from the current line number.
 
+    , = 2
     , =+ 5
     2/2 !\
-    = 10
+    = 12
 
 If branching to a non-integer line number, it follows the same rules as [indexing](https://github.com/DPenner1/Primell/wiki/Indexing-and-Assignment#indexing) to determine which line to execute.
 
 It's important to note though that branches are a standard unary numeric operator. This means that the default for-each can apply when given a list argument:
 
+    , = 2
     , =+ 5
     , =+ 7
     (2/2 2)!\
-    = 17 24
+    = 21 26
 
 Branching can be effectively combined with the conditional operator to act as a conditional branch. The [Numbers to 100 example](https://github.com/DPenner1/Primell/blob/main/Examples/NumbersTo100.pll) demonstrates this with a conditional branch to the same line, establishing a recursive loop.
 
