@@ -117,11 +117,28 @@ Nullary operators take no arguments, they simply exist and it is best not to que
 
 # Operator Modifiers
 
-_Note: not yet implemented in the new F# port_
+Standard operators can be modified systematically with modifiers. 
 
-Standard operators can be modified systematically. 
+The **truncate** modifier `` ` `` can be applied to numeric binary operators. When the operator works across lists, this modifier simply truncates the result to the shorter list. Modifying the example from the Binary Operators section:
 
-List unary operators can have the recursive modifier `^` applied. This applies the operator recursively down all sub-lists. For example a regular list reverse:
+    (2 3 5) +` (2 3 5 7)
+    = 4 6 10
+
+The **unfold**, modifier `:` can be applied to any operator to generate an infinite list.  With binary operators, it repeatedly applies the right-hand operand to the result:
+
+    3 +: 5
+    = ( 3, 8, 13, 18 ...)
+
+With unary operators, it simply repeatedly applies the operator (recalling that `++` is the next prime operator):
+
+    2++:
+    = (2, 3, 5, 7 ...)
+
+With nullary operators, it is a way of simply repeating the operator. There is no example here, because the author cannot fathom a useful reason to do this.
+
+Note that while Primell generally acts as though it were immediately evaluated, this is naturally not the case with the unfold modifier which is always lazily evaluated.
+
+(_Recursive modifier not yet implemented in F# port_) The recursive modifier `^` applies to list unary operators. This applies the operator recursively down all sub-lists. For example a regular list reverse:
 
     ((2 3 5)(7 11 13)) _~
     = (7 11 13) (2 3 5)
@@ -130,11 +147,6 @@ But with recursive reverse:
 
     ((2 3 5)(7 11 13)) _~^
     = (13 11 7) (5 3 2)
-
-Numeric binary operators can have the cut modifier `` ` `` applied. When applied to lists, the cut modifier results in the longer list simply being truncated. Modifying the example from the Binary Operators section:
-
-    (2 3 5) +` (2 3 5 7)
-    = 4 6 10
 
 # For-each blocks
 
