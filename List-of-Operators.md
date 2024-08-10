@@ -1,3 +1,5 @@
+_Note: This page shows the intended future of Primell/Listell. Symbolic operators will actually be aliases to conventionally named operators, though these of course cannot be used directly in Primell._
+
 # Nullary Operators
 
  - `<_`: Solicits user to input a csv list (not implemented)
@@ -9,58 +11,66 @@ Variables implicitly execute as nullary operators, producing a value from the vo
 
 ## Numeric Unary Operators
 
- - `++`: Next, produces the next prime
- - `--`: Previous, produces the previous prime. `2--` produces NaN.
- - `+-`: Round to nearest prime
- - `~`: Negate
- - `` `~ ``: Bit-wise Not (not yet implemented)
+|  Operator  |  Alias  |  Function  
+| ---------- | ------- | ---------- 
+| `#next`    | `++`    | **Primell**: Next prime. **Listell**: (Increment by 1 or next integer, I can't remember).
+| `#prev`    | `--`    | **Primell**: Previous prime. **Listell**: (Increment by 1 or previous integer, I can't remember).
+| `#round`   | `+-`    | **Primell**: Round to nearest prime. **Listell**: Round to nearest integer.
+| `#neg`     | `~`     | Negate.
+| `#bitneg`  | `` `~ ``| _(not yet implemented)_ Bit-wise negate.
 
 ## List Unary Operators
 
- - `_<`: Head, returns the first item of the list (index zero).
- - `_>`: Tail, returns the list with the first item truncated (indexes 1+)
- - `_*`: Distinct, returns the list with duplicate items removed (first instances retained) (not yet implemented)
- - `_~`: Reverses the list
- - `__`: Flatten, returns the list, with each sub-list being "deconstructed" and added to the list in-place, eg. `((2 3) 5)__` = `(2 3 5)`
- - `_@`: Sort (not yet implemented)
- - `>_`: Outputs a csv list (not implemented)
- - `>"`: Outputs a string
+|  Operator  |  Alias  |  Function  
+| ---------- | ------- | ---------- 
+| `_head`    | `_<`    | Head, returns the first item of the list (index zero).
+| `_tail`    | `_>`    | Tail, returns the list with the first item truncated (indexes 1+).
+| `_rev`     | `_~`    | Reverses this list.
+| `_flat`    | `__`    | Flattens the list, with each sub-list being "deconstructed" and added to the list in-place, eg. `((2 3) 5)__` = `(2 3 5)`
+| `_printl`  | `>_`    | _(not yet implemented)_ Outputs a csv list.
+| `_prints`  | `>"`    | Outputs a string.
 
 # Binary Operators
 
 ## Numeric Binary Operators
 
- - `+`: Add
- - `-`: Subtract
- - `*`: Multiply
- - `/`: Divide
- - `%`: Modulo (not yet implemented)
- - `**`: Exponentiation (not yet implemented)
- - `//`: Logarithm (not yet implemented)
- - `<`: Less than, returns the smaller number (since boolean is not a base datatype in Primell)
- - `>`: Greater than, returns the larger number (since boolean is not a base datatype in Primell)
- - `..`: Range, generate all primes between left-hand and right-hand numeric operands (inclusive and exclusive bounds, respectively)
- - `…`: Inclusive range, generate all primes between left-hand and right-hand numeric operands (inclusive bounds) (not yet implemented)
- - `` `& ``: Bit-wise And (not yet implemented)
- - `` `| ``: Bit-wise Or (not yet implemented)
- - `` `^ ``: Bit-wise Xor (not yet implemented)
+|  Operator  |  Alias  |  Function  
+| ---------- | ------- | ---------- 
+| `#plus#`   | `+`     | Add.
+| `#sub#`    | `-`     | Subtract.
+| `#mul#`    | `*`     | Multiply.
+| `#div#`    | `/`     | Divide.
+| `#mod#`    | `%`     | _(not yet implemented)_ Modulus (positive remainder).
+| `#pow#`    | `**`    | Exponentiation _(not yet implemented for non-integer rationals)_.
+| `#log#`    | `//`    | _(not yet implemented)_ Logarithm.
+| `#min#`    | `<`     | Returns the smaller number (since boolean is not a base datatype in Primell).
+| `#max#`    | `>`     | Returns the larger number (since boolean is not a base datatype in Primell).
+| `#range#`  | `..`    | **Primell**: Returns a list of all primes between the specified numbers. **Listell**: Returns a list of all integers between the specified numbers. **Both**: Inclusive left bound, exclusive right bound.
+| `#rangei#` | `...`   | **Primell**: Returns a list of all primes between the specified numbers. **Listell**: Returns a list of all integers between the specified numbers. **Both**: Inclusive bounds.
+| `#bitand#` | `` `& ``| _(not yet implemented)_ Bit-wise And.
+| `#bitor#`  | `` `\| ``| _(not yet implemented)_ Bit-wise Or.
+| `#bitxor#` | `` `^ ``| _(not yet implemented)_ Bit-wise Xor.
 
 ## List Binary Operators
 
- - `<::>`: Concatenate two lists together
- - `?`, `?~`: Conditional operator (if-else), details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page
- - `\`: List difference (like set difference, but duplicates matter) (not yet implemented)
- - `&`: List intersection (like set intersection, but duplicates matter) (not yet implemented)
- - `@_`: Index of, returns the numeric index of the right hand object in the left-hand list (empty list if not found) (not yet implemented)
-
+|  Operator  |  Alias  |  Function  
+| ---------- | ------- | ---------- 
+| `_concat_` | `<::>`  | Concatenate two lists together.
+| `_cond_`   | `?`     | Conditional operator (if-else), details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page. _(This is not a standard operator and could be redesigned later.)_
+| `_findi_`  | `@_`    | Returns the numeric indexes of the right hand object in the left-hand list (empty if none found).
+ 
 ## List-Numeric Binary Operators
 
- - `@`: Index, details at [Indexing and Assignment](https://github.com/DPenner1/Primell/wiki/Indexing-and-Assignment) page
- - `::>`: Append a number to the list
+|  Operator  |  Alias  |  Function  
+| ---------- | ------- | ---------- 
+| `_at#`     | `@`     | Index, details at [Indexing and Assignment](https://github.com/DPenner1/Primell/wiki/Indexing-and-Assignment) page. _(This is not a standard operator due to the interaction with assignment, and could be redesigned later.)_
+| `_append#` | `::>`   | Append a number to the list
 
 ## Numeric-List Binary Operators
 
- - `<::`: Cons: Prepend a number to the list
+|  Operator  |  Alias  |  Function  
+| ---------- | ------- | ---------- 
+| `#cons_`   | `<::`   |  Prepend a number to the list.
 
 # Notes
 
