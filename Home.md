@@ -124,12 +124,17 @@ The **truncate** modifier `` ` `` can be applied to numeric binary operators. Wh
     (2 3 5) +` (2 3 5 7)
     = 4 6 10
 
+The **fold** modifier `;` can be applied to binary operators and converts the operator into a list unary operator. The operator is applied consecutively for each item in the list:
+
+    (2 3 5 7)+;
+    = 17
+
 The **unfold**, modifier `:` can be applied to any operator to generate an infinite list.  With binary operators, it repeatedly applies the right-hand operand to the result:
 
     3 +: 5
     = ( 3, 8, 13, 18 ...)
 
-With unary operators, it simply repeatedly applies the operator (recalling that `++` is the next prime operator):
+With unary operators, it simply repeatedly applies the operator (noting that `++` is the next prime operator):
 
     2++:
     = (2, 3, 5, 7 ...)
