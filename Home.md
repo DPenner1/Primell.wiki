@@ -132,16 +132,16 @@ The **fold** modifier `;` can be applied to binary operators and converts the op
 The **unfold**, modifier `:` can be applied to any operator to generate an infinite list.  With binary operators, it repeatedly applies the right-hand operand to the result:
 
     3 +: 5
-    = ( 3, 8, 13, 18 ...)
+    = 3 8 13 18 ...
 
 With unary operators, it simply repeatedly applies the operator (noting that `++` is the next prime operator):
 
     2++:
-    = (2, 3, 5, 7 ...)
+    = 2 3 5 7 ...
 
 With nullary operators, it is a way of simply repeating the operator. There is no example here, because the author cannot fathom a useful reason to do this.
 
-Note that while Primell generally acts as though it were immediately evaluated, this is naturally not the case with the unfold modifier which is always lazily evaluated.
+Note that while Primell generally acts as though it were immediately evaluated, this is naturally not the case with the unfold modifier. While operands are indeed immediately are evaluated, but only once, with the remainder of the list generated as needed.
 
 (_Recursive modifier not yet implemented in F# port_) The recursive modifier `^` applies to list unary operators. This applies the operator recursively down all sub-lists. For example a regular list reverse:
 
