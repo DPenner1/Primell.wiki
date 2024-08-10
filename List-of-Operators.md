@@ -17,7 +17,12 @@ Variables implicitly execute as nullary operators, producing a value from the vo
 | `#prev`    | `--`    | **Primell**: Previous prime. **Listell**: (Increment by 1 or previous integer, I can't remember).
 | `#round`   | `+-`    | **Primell**: Round to nearest prime. **Listell**: Round to nearest integer.
 | `#neg`     | `~`     | Negate.
+| `#rec`     | `*~`    | Reciprocal.
 | `#bitneg`  | `` `~ ``| _(not yet implemented)_ Bit-wise negate.
+| `#factor`  | `/*`    | **Primell**: Returns a list of the prime factors. **Listell**: _(not yet implemented)_ Returns a list of all factors. **Both**: The list is ordered smallest to largest. If negative, a -1 is at the front. If rational, the list includes the reciprocals of the denominator's factors. Behaviour with infinities TBD.
+| `#branchf` | `!/`    | Branch forward, details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page.
+| `#branchb` | `!\`    | Branch backward, details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page.
+| `#brancha` | `!\|`    | Absolute branch, details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page.
 
 ## List Unary Operators
 
