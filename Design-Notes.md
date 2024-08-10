@@ -59,7 +59,7 @@ As the differences crept up, it just made sense to treat assignment as an indepe
 
 These were mainly designed with the goal of getting left-handed and right-handed for-each blocks to be concisely notated using few distinct symbols and avoiding nested brackets (of any kind) where possible. 
 
-Right now, combining both at once produces a sort of nested loop. At some point, I'll probably try to extend the syntax to allow for a zip-map functionality (apply operator across like-indices).
+Right now, combining both at once produces a sort of nested loop. At some point, I'll probably try to extend the syntax to allow for a zip-map functionality (apply operator across like-indices). Ideally with the truncate modifier specially allowed into this syntax
 
 ## Source Restriction
 
