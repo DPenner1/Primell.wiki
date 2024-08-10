@@ -55,6 +55,12 @@ In the end, several factors contributed to a more complicated assignment functio
 
 As the differences crept up, it just made sense to treat assignment as an independent concept within Primell and draw parallels to the standard operators when possible, rather than the previous approach of considering it a standard operator and slowly adding exceptions to make it behave more intuitively.
 
+## For-each blocks
+
+These were mainly designed with the goal of getting left-handed and right-handed for-each blocks to be concisely notated using few distinct symbols and avoiding nested brackets (of any kind) where possible. 
+
+Right now, combining both at once produces a sort of nested loop. At some point, I'll probably try to extend the syntax to allow for a zip-map functionality (apply operator across like-indices).
+
 ## Source Restriction
 
 Primell only allows symbols and prime numbers. At the moment, things are mostly being further restricted to the ASCII range, but the eventual plan is to follow this pattern for the whole of the Unicode range. However, due to wide use of the Greek alphabet in math, I'll likely make the exception to consider the Greek alphabet as symbols, to add more available symbols and built-in operators.
