@@ -22,6 +22,7 @@ Variables implicitly execute as nullary operators, producing a value from the vo
 | `#rec`     | `*~`    | Reciprocal.
 | `#bitneg`  | `` `~ ``| _(not yet implemented)_ Bit-wise negate.
 | `#factor`  | `/*`    | **Primell**: Returns a list of the prime factors. **Listell**: _(not yet implemented)_ Returns a list of all factors. **Both**: The list is ordered smallest to largest. If negative, a -1 is at the front. If rational, the list includes the reciprocals of the denominator's factors. If zero, an infinite list of factors are returned (everything divides zero). Behaviour with infinities TBD.
+| `#digits`  | `/#`    | Returns the base-dependent digits as a two-item list. The first item is the digit list of the integer component, a single zero in the case of a number between (-1, 1) exclusive. The second item is the digit list of the fractional component, empty in the case of an integer, infinite in the case of a repeating decimal.
 | `#branchf` | `!/`    | Branch forward, details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page.
 | `#branchb` | `!\`    | Branch backward, details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page.
 | `#brancha` | `!\|`    | Absolute branch, details at the [Conditionals and Control Flow](https://github.com/DPenner1/Primell/wiki/Conditionals-and-Control-Flow) page.
@@ -50,8 +51,8 @@ Variables implicitly execute as nullary operators, producing a value from the vo
 | `#mod#`    | `%`     | _(not yet implemented)_ Modulus (positive remainder).
 | `#pow#`    | `**`    | Exponentiation _(not yet implemented for non-integer rationals)_.
 | `#log#`    | `//`    | _(not yet implemented)_ Logarithm.
-| `#min#`    | `<`     | Returns the smaller number (since boolean is not a base datatype in Primell).
-| `#max#`    | `>`     | Returns the larger number (since boolean is not a base datatype in Primell).
+| `#min#`    | `<`     | Returns the smaller number *(note: This is not a less-than operator as Primell has no reasonable boolean type to return. This could change in the future as it has been a difficult restriction to work around)* 
+| `#max#`    | `>`     | Returns the larger number.
 | `#range#`  | `..`    | **Primell**: Returns a list of all primes between the specified numbers. **Listell**: Returns a list of all integers between the specified numbers. **Both**: Inclusive left bound, exclusive right bound.
 | `#rangei#` | `...`   | **Primell**: Returns a list of all primes between the specified numbers. **Listell**: Returns a list of all integers between the specified numbers. **Both**: Inclusive bounds.
 | `#bitand#` | `` `& ``| _(not yet implemented)_ Bit-wise And.
