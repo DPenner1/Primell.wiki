@@ -189,12 +189,12 @@ Yes, right-handed for-each can be combined with the left-handed for-each, but it
 Assignment is an advanced concept within Primell. While the rest of the language is simple, assignment is a complex operator and in many cases, completely unlike anything else in Primell:
 
   - Primell is a functional language, so it is recommended that programmers familiarize themselves with the standard operators first before diving into non-functional assignment.
-  - Unlike the rest of Primell, assignment operates right-to-left. This to allow for similar assignment mechanics from other languages to work (eg. `x = y = 3`, or similar, in most programming languages will result in `y` being assigned `3`, then `x` being assigned that same value).
+  - Unlike the rest of Primell, assignment operates right-to-left. This is to allow for similar assignment mechanics from other languages to work (eg. `x = y = 3`, or similar, in most programming languages will result in `y` being assigned `3`, then `x` being assigned that same value).
   - Due to being right-to-left, it could not have the same precedence as the standard operators as that would cause ambiguities. It is therefore a step lower.
   - In addition to mutability, while the results of an assignment operation are intuitive on the surface, they are mechanically different from the standard operators.
   - Not only can assignment be modified similar to the standard operators, but the standard operators can themselves serve as modifiers to assignment (along with their own modifiers).
 
-That latter point will be demonstrated here, but a full breakdown of assignment is on the [List of Operators](https://github.com/DPenner1/Primell/wiki/List-of-Operators#assignment) page. For example, the following two lines are equivalent: 
+That latter point will be demonstrated here, but a full breakdown of assignment is on the [Indexing and Assignment](https://github.com/DPenner1/Primell/wiki/Indexing-and-Assignment#assignment) page. For example, the following two lines are equivalent: 
 
     , = , + 2
     , =+ 2
