@@ -46,7 +46,7 @@ For similar reasons, if the conditional operator is used as the operator in a ri
 
 *Note: Branching is not yet supported in command-line REPL mode, it must be run as a file*
 
-Primell is a functional language and doesn't support control flow in the same way that procedural languages do. However, Primell does have a **branch** functionality which is half-way between a function call and a `goto` statement. It comes in three flavours: absolute `!|`, relative forward `!/` and relative backward `!\`. Branches execute a line of code as indicated by its numeric argument and returns the result in-place. For absolute branches, it executes the given line number, while the relative branches interpret the number as a relative offset from the current line number.
+Primell is a functional language and doesn't support control flow in the same way that procedural languages do. However, Primell does have a **branch** functionality which is half-way between a function call and an [assigned `goto`](https://en.wikipedia.org/wiki/Goto#Computed_GOTO_and_Assigned_GOTO) statement. It comes in three flavours: absolute `!|`, relative forward `!/` and relative backward `!\`. Branches execute a line of code as indicated by its numeric argument and returns the result in-place. For absolute branches, it executes the given line number, while the relative branches interpret the number as a relative offset from the current line number.
 
     , = 2
     , =+ 5
