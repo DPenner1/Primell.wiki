@@ -92,7 +92,7 @@ Because of the existence of infinite lists, Primell is of course implemented wit
 
 The general goal of Primell is to *appear* intuitive from a procedural programmer's point of view, yet remain functional largely to support infinite lists and be overall mathematically inclined.
 
-It took a while for the language designer realize what the balance was so it may be violated in some places, but the current goal is that the language is *parsed* eagerly, but the resulting objects are *evaluated* lazily. This can allow for the appearance of immediate evaluation, in particular when functions have side effects, yet still generate lazily evaluated infinite lists.
+It took a while for the language designer realize what the balance was so it may be violated in some places, but the current goal is that the language is *parsed* eagerly and/or functions are evaluated eagerly, but the resulting *objects are evaluated* lazily. This can allow for the appearance of immediate evaluation, in particular when functions have side effects, yet still generate lazily evaluated infinite lists.
 
 # Future
 
