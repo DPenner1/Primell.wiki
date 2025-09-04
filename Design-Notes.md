@@ -88,6 +88,12 @@ In less mathy terms, because of the undefined result at infinity, we just take a
 
 Because of the existence of infinite lists, Primell is of course implemented with lazy evaluation. However, it is designed to *look* like it's immediately evaluated. Operators with side effects trigger those side-effects per the left-to-right order of operations. Additionally, Primell does its best to keep track of what lists have infinite lengths and can shortcut evaluate if necessary. For example, indexing at infinity simply results in Primell returning an empty list, without having to evaluate all the way out there. However, at the moment, the implementation may have issues indexing into the small range between int.Max and infinity (exclusive bounds).
 
+# Laziness
+
+The general goal of Primell is to *appear* intuitive from a procedural programmer's point of view, yet remain functional largely to support infinite lists and be overall mathematically inclined.
+
+It took a while for the language designer realize what the balance was so it may be violated in some places, but the current goal is that the language is *parsed* eagerly, but the resulting objects are *evaluated* lazily. This can allow for the appearance of immediate evaluation, in particular when functions have side effects, yet still generate lazily evaluated infinite lists.
+
 # Future
 
 I spent most of my free time in July 2024 learning F# and porting the original C#. The goal was getting the existing examples to work. In the end I discovered the Turing machine example didn't actually work correctly in the original C#, so that absolved me of the hardest work. Development will now slow to a sustainable pace.
